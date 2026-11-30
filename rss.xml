@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:48:47 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 20:56:09 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Et si on utilisait l&apos;IA pour amplifier l&apos;expertise, pas pour s&apos;en passer ?</title>
+      <link>https://leaux.ovh/edito/ia-amplifier-expertise-pas-s-en-passer.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/edito/ia-amplifier-expertise-pas-s-en-passer.html</guid>
+      <category>Édito</category>
+      <description><![CDATA[Sous la pression de faire plus avec moins, on fait faire son travail à l'IA sans réfléchir. Quand tous ont la même IA, seule l'expertise fait la différence.]]></description>
+      <pubDate>Mon, 30 Nov 2026 20:55:11 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/11/commandant-robots-ia-149091/large.webp" length="212028" type="image/webp"/>
+    </item>
     <item>
       <title>L&apos;IA écrit le code, l&apos;IA le relit : qui le valide vraiment ?</title>
       <link>https://leaux.ovh/transition-ia/ia-ecrit-relit-code-qui-valide.html</link>
       <guid isPermaLink="true">https://leaux.ovh/transition-ia/ia-ecrit-relit-code-qui-valide.html</guid>
       <category>Transition IA</category>
       <description><![CDATA[47 % des équipes font relire le code par l'agent qui l'a écrit, 14 % seulement ont des règles claires. Qui valide vraiment le code généré ?]]></description>
-      <pubDate>Sat, 28 Nov 2026 12:48:27 GMT</pubDate>
+      <pubDate>Sat, 28 Nov 2026 12:48:44 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/ia-relecture-code-9b3002/large.webp" length="89594" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[Mon application pour préparer, enregistrer, suivre et revivre ses randonnées en 3D est sortie sur iPhone, iPad, Mac et Apple Watch.]]></description>
       <pubDate>Tue, 03 Nov 2026 08:00:00 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/gpx-map-3d-app-store-372ffc/large.webp" length="131840" type="image/webp"/>
-    </item>
-    <item>
-      <title>AgentCMS, le CMS statique que mon agent sait piloter</title>
-      <link>https://leaux.ovh/mes-projets/agentcms-le-cms-que-mon-agent-sait-piloter.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/mes-projets/agentcms-le-cms-que-mon-agent-sait-piloter.html</guid>
-      <category>Mes projets</category>
-      <description><![CDATA[De l'hébergement à la mise à jour du site et de ses contenus, AgentCMS confie tout le pilotage à votre agent IA, en une simple conversation.]]></description>
-      <pubDate>Sat, 24 Oct 2026 09:00:00 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/agentcms-cover-76b368/large.webp" length="22330" type="image/webp"/>
     </item>
   </channel>
 </rss>
