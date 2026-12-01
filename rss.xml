@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Mon, 30 Nov 2026 20:56:09 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 10:28:00 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>IA au travail : ce que dit le droit français, question par question</title>
+      <link>https://leaux.ovh/transition-ia/ia-au-travail-droit-francais-questions.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/transition-ia/ia-au-travail-droit-francais-questions.html</guid>
+      <category>Transition IA</category>
+      <description><![CDATA[Lire les prompts, imposer l'IA, consulter le CSE, responsabilité du code généré : ce que dit le droit français sur l'IA au travail, et ce qui va changer.]]></description>
+      <pubDate>Tue, 01 Dec 2026 10:27:36 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/ia-droit-travail-c233e6/large.webp" length="86716" type="image/webp"/>
+    </item>
     <item>
       <title>Et si on utilisait l&apos;IA pour amplifier l&apos;expertise, pas pour s&apos;en passer ?</title>
       <link>https://leaux.ovh/edito/ia-amplifier-expertise-pas-s-en-passer.html</link>
       <guid isPermaLink="true">https://leaux.ovh/edito/ia-amplifier-expertise-pas-s-en-passer.html</guid>
       <category>Édito</category>
       <description><![CDATA[Sous la pression de faire plus avec moins, on fait faire son travail à l'IA sans réfléchir. Quand tous ont la même IA, seule l'expertise fait la différence.]]></description>
-      <pubDate>Mon, 30 Nov 2026 20:55:11 GMT</pubDate>
+      <pubDate>Mon, 30 Nov 2026 20:56:05 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/commandant-robots-ia-149091/large.webp" length="212028" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[L'IA démocratise le développement logiciel et permet aujourd'hui à presque tout le monde de construire des applications. C'est une formidable opportunité. Mais entre produire un outil qui fonctionne et concevoir un produit solide, maintenable et évolutif, il y a un monde. Et je commence à voir les conséquences de cette confusion sur le terrain.]]></description>
       <pubDate>Sat, 07 Nov 2026 18:32:57 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/vibe-coding-super-dev-ef5c53/large.webp" length="291316" type="image/webp"/>
-    </item>
-    <item>
-      <title>GPX Map 3D est disponible sur l&apos;App Store</title>
-      <link>https://leaux.ovh/mes-projets/gpx-map-3d-disponible-sur-l-app-store.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/mes-projets/gpx-map-3d-disponible-sur-l-app-store.html</guid>
-      <category>Mes projets</category>
-      <description><![CDATA[Mon application pour préparer, enregistrer, suivre et revivre ses randonnées en 3D est sortie sur iPhone, iPad, Mac et Apple Watch.]]></description>
-      <pubDate>Tue, 03 Nov 2026 08:00:00 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/gpx-map-3d-app-store-372ffc/large.webp" length="131840" type="image/webp"/>
     </item>
   </channel>
 </rss>
