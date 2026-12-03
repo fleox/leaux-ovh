@@ -1,8 +1,8 @@
-import { jsxs as l, jsx as e, Fragment as D } from "react/jsx-runtime";
-import { i18n as pe, pickPublicLocale as xe, canonicalUrl as ne, pickFormat as B, buildPostUrl as he, postSortMillis as R, buildTermUrl as ae, SocialIcon as me, socialLabel as ge, toast as ue } from "@agent-cms/runtime";
-import { useState as Z, useEffect as fe } from "react";
-import { useTranslation as be } from "react-i18next";
-const ve = `@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap");
+import { jsxs as l, jsx as e, Fragment as R } from "react/jsx-runtime";
+import { i18n as xe, pickPublicLocale as he, canonicalUrl as ae, pickFormat as $, buildPostUrl as me, postSortMillis as O, buildTermUrl as ie, SocialIcon as ge, socialLabel as ue, toast as fe } from "@agent-cms/runtime";
+import { useState as Q, useEffect as be } from "react";
+import { useTranslation as ve } from "react-i18next";
+const _e = `@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap");
 
 /* Palette: a relief map at dusk. Every section owns a hypsometric tint. */
 :root {
@@ -760,7 +760,7 @@ body:has(.lx-header:not(.is-hidden)) .lx-obs__nav { --lx-obs-top: 68px; }
   .lx-obs-anim .lx-obs__pt { opacity: 0; scale: .3; transition: opacity .4s ease calc(.2s + var(--i) * 16ms), scale .4s cubic-bezier(.2, .7, .3, 1.4) calc(.2s + var(--i) * 16ms); }
   .lx-obs-anim .is-in .lx-obs__pt { opacity: 1; scale: 1; }
 }
-`, _e = `// Leaux Altitude runtime, uploaded as theme-assets/leaux-altitude-menu.js.
+`, we = `// Leaux Altitude runtime, uploaded as theme-assets/leaux-altitude-menu.js.
 // Menus, burger, the hero ridgelines, the trail, the reading climb and
 // related posts. Every part fails silently: the static page stays usable.
 (function () {
@@ -772,7 +772,8 @@ body:has(.lx-header:not(.is-hidden)) .lx-obs__nav { --lx-obs-top: 68px; }
     if (!url || BASE === "/" || /^([a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(url) || url.indexOf(BASE) === 0) return url;
     return BASE + url.replace(/^\\//, "");
   }
-  var here = location.pathname.replace(/\\/$/, "/index.html");
+  function pretty(url) { return url && url.replace(/(^|\\/)index\\.html(?=$|[?#])/, "$1"); }
+  var here = pretty(location.pathname);
   var lang = document.documentElement.lang;
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var data = function (path) {
@@ -788,9 +789,9 @@ body:has(.lx-header:not(.is-hidden)) .lx-obs__nav { --lx-obs-top: 68px; }
     items.forEach(function (item) {
       var li = document.createElement("li");
       var a = document.createElement("a");
-      a.href = withBase(item.href);
+      a.href = withBase(pretty(item.href));
       a.textContent = (item.labels && item.labels[lang]) || item.label;
-      if (a.pathname === here && !a.hash) a.setAttribute("aria-current", "page");
+      if (pretty(a.pathname) === here && !a.hash) a.setAttribute("aria-current", "page");
       li.appendChild(a);
       if (item.children && item.children.length) li.appendChild(render(item.children));
       ul.appendChild(li);
@@ -1497,36 +1498,39 @@ body:has(.lx-header:not(.is-hidden)) .lx-obs__nav { --lx-obs-top: 68px; }
   lastW = document.documentElement.clientWidth; lastH = window.innerHeight;
   layout();
 })();
-`, we = '# Leaux Altitude\n\nDedicated AgentCMS theme for leaux.ovh. Ridgelines pass in front of the home title, each section is a summit on an orientation table, each post gets a contour map generated from its slug, and a reading climb follows the scroll.\n\nSection slugs and colors live in `src/rubrics.ts` and `src/theme.css` (`[data-rubric]`). Hero texts are editable on the theme settings page.\n\n## Custom fields\n\n| Field | Type | Effect |\n|---|---|---|\n| `header-photo` | yes / no | On a post with a featured image, `true` puts the image behind the header, with a parallax on scroll, instead of the contour map. The image is then not repeated under the header. |\n| `toc` | yes / no | `true` adds a table of contents built from the body\'s `h2` (numbered) and `h3` (indented); the headings get ids. Wide screens (≥ 1200 px): the text moves left, aligned with the title, and the contents stay open in a sticky column on the right, current section highlighted and the rail filling as you read. Narrower: a sticky bar under the header that shows the current section and a reading progress line, and drops the list down on tap. Without JS: an open list above the text. Shown only with at least 2 headings. |\n\n## Article components (raw HTML in Markdown)\n\n- Video card (YouTube link with thumbnail, no embed): `<div class="lx-video"><a class="lx-video__thumb" href="https://www.youtube.com/watch?v=ID" aria-label="Regarder « Titre » sur YouTube"><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" loading="lazy"></a><div><p class="lx-video__meta">Chaîne · 18 min · en anglais</p><p class="lx-video__title"><a href="https://www.youtube.com/watch?v=ID">Titre</a></p><p>Résumé…</p></div></div>`.\n- En bref (key points, first block of a long post): `<aside class="lx-brief" aria-label="En bref"><p class="lx-brief__tag">En bref</p><ul><li>… <strong>…</strong></li></ul></aside>`.\n\n- Pull quote: `<figure class="lx-pullquote"><blockquote><p>…</p></blockquote></figure>` (optional `<figcaption>`).\n- Case box: `<aside class="lx-case"><p class="lx-case__tag">Cas réel · date</p><p class="lx-case__title">…</p><p>…</p><p class="lx-case__src">Source : <a href="…">…</a></p></aside>`.\n- Key figures: `<div class="lx-stats"><div><strong>48 %</strong><span>…</span></div>…</div>`, optionally followed by `<p class="lx-case__src">Source : …</p>`.\n- Bar chart: `<figure class="lx-chart"><p class="lx-chart__title">…</p><p class="lx-chart__sub">…</p><div class="lx-chart__cols" style="--n:9"><div class="lx-chart__col is-lab" style="--v:.4" title="2020 : 18 322"><div class="lx-chart__bar"></div><span class="lx-chart__val">18 322</span></div>…</div><div class="lx-chart__axis" style="--n:9"><span>2020</span>…</div><p class="lx-case__src">Source : …</p></figure>`. `--v` is the bar height (0–1). Column modifiers: `is-hi` (highlighted), `is-part` (hatched, partial period), `is-lab` (value always shown; others on hover). Axis labels with `is-minor` hide on phones.\n- Paired horizontal bars: `<div class="lx-chart__rows"><div class="lx-chart__row"><span>Label</span><div class="lx-chart__hb" style="--v:.3"><i></i>1 200 <em>2025</em></div><div class="lx-chart__hb is-hi" style="--v:.8"><i></i>3 400 <em>2026</em></div></div></div>` with a `<ul class="lx-chart__legend"><li><i></i>2025</li><li><i class="is-hi"></i>2026</li></ul>`.\n\n## Section pages (1.6.0)\n\nThe band of each section page features its latest post: image as background (rubric-tinted gradient), kicker « Rubrique — Dernier article », title, excerpt, « Lire l\'article » button, date and reading time, ridge edge kept. The other posts follow under « Articles précédents ». The h1 of the page is the logo, with the section name visually hidden; `<title>` and meta description still come from the category.\n\n## Home (1.7.0)\n\nNewest post in the band (same design as section pages), one block per section (newest post large, two more beside it, link « Toute la rubrique »), « Mes projets » as round logos, « Par où monter ? » at the bottom. Project fields on posts of « Mes projets »: `project` (name), `project-logo` (URL of the `square` image format), `project-tagline` (optional). New image format `square` (320×320).\n\n## Home data (1.7.1)\n\nThe manifest sets `homeCategoryPosts: 12`: AgentCMS ≥ 0.4.4 passes the newest 12 posts of every category to the home (`props.categories`), used for the section blocks and the projects. `postsPerPage` no longer has to be large. Older AgentCMS: fallback on `props.posts`.\n\n## Transitions and parallax (1.7.2)\n\nThe list → post transition starts from the feature band, the home cards and the project logos too (`lxVtPair` in BaseLayout\'s head script). The band parallax uses CSS scroll-driven animations (off the main thread, smooth on phones); the JS version is a fallback for mouse users on browsers without them.\n\n\n### 1.7.3\n\nThe bands\' view timeline uses `view-timeline-inset: 0`. With the default (`auto`) it took html\'s `scroll-padding-top` (88 px, 132 px on posts with a table of contents), so the parallax had already started at load and the header photo sat ~27 px below the site header.\n\n### 1.7.4\n\nPost and page titles (`.lx-band--article h1`) use the same size as the home\'s featured title (`.lx-feature__title`): `clamp(2.5rem, 5.2vw, 5rem)`, 18ch wide — 75 px instead of 104 px at 1440 px. The 2.5rem floor keeps phones at 40 px.\n\n### 1.8.10\n\n- Same fix as announced for 1.8.9, actually shipped (the 1.8.9 build missed the code change).\n\n### 1.8.9\n\n- The « Bouger avec le téléphone » chip only shows on touch screens (`pointer: coarse`): desktop Chrome also exposes `DeviceOrientationEvent.requestPermission`.\n\n### 1.8.8\n\n- « Récit au scroll » (field `scroll-story: true`): each run of consecutive images in the body (figure.lx-3d, or a paragraph holding only an image) becomes a tall section with a sticky full-screen stage. While it is pinned the image grows from the column width to full screen, the next images of the run slide over it, then the last one shrinks back and the text resumes. Images far from the screen\'s shape are shown whole on a blurred copy of themselves. A still copy carries the transforms; a 3D photo fades in over it once settled full screen (the Agent3D player must never be scaled). Off with reduced motion.\n\n### 1.8.7\n\n- 3D post header: field `header-3d` = folder of an Agent3D export on the site (`/agent3d/<name>/`, with `scene.json` and a `scene-wide.json` framed larger for headers wider than 1.95:1). On landscape screens ≥ 768 px, after the page load, the header photo becomes the poster of that scene under the readability veils; the text lets the pointer through. Phones in portrait keep the photo (the header there is much taller than the photo). Needs `header-photo: true`.\n\n### 1.8.6\n\n- 3D photos on iOS Safari: the device tilt needs `DeviceOrientationEvent.requestPermission()` from a tap, which the Agent3D player never calls. A « Bouger avec le téléphone » chip (iOS only) on each 3D photo asks once and disappears everywhere when granted; later pages of the same tab session renew the permission on the first tap.\n\n### 1.8.5\n\n- 3D photos (Agent3D) in post bodies, sanitizer-proof: the body holds `<figure class="lx-3d" data-3d-src="…/scene.json" data-3d-runtime="…/agent3d-photo.js" data-3d-aspect="4:3" style="aspect-ratio:4/3"><img src="…/poster.webp" alt="…" loading="lazy"></figure>` (AgentCMS drops unknown elements such as `<agent3d-scene>` when it sanitizes a body). `menu-loader.js` loads the player module with the first figure that comes within 600 px of the viewport and builds the `<agent3d-scene>` around the image (its poster) only then.\n\n### 1.8.4\n\n- First version of the lazy 3D photos (`<agent3d-scene data-src>` in the body; replaced by 1.8.5 because the sanitizer strips the element).\n\n### 1.8.3\n\n- Every photo band (post headers too) gets the home band\'s veil: dark on the text side (left on wide screens, bottom on phones), clear elsewhere. Images are uploaded untouched.\n\n### 1.8.2\n\n- Home `<title>`: « <site title> — IA, transformation et projets tech » (`homeTitle` in i18n.ts).\n- `data-nosnippet` on the featured-post labels, the header menu and the footer, so Google builds snippets from the meta description and the content; a space between the rubric chip and « Dernier article ».\n- Footer: optional portrait in a gradient ring next to the name (theme setting `footer.portrait`, a square image URL), the name on two lines beside it.\n- Field `photo-shade` (boolean): stronger veil over the hero, for light images or images with text.\n\n### 1.8.1\n\n- Home: an « Observatoire IA » block after « Mes projets », shown while the header menu links to `observatoire-ia.html`. Its 6 key figures and update date are copied at runtime from the published page (`.lx-obs__kpis`, `.lx-obs__updated`), each linking to its section, so the block follows every refresh of the page with no home regeneration.\n- Home: « Passions » moved to the last block.\n\n### 1.8.0\n\nObservatoire de l\'IA (page with the custom field `dashboard: true`): compact header (rubric chip « Observatoire », update date from the field `obs-updated`, title and lead side by side), full-width body outside the prose column, `.lx-obs` dashboard components (key figures with sparklines, per-section accents, line / column / bar / scatter charts in plain HTML + SVG, data tables), hover tooltips and a scroll reveal (lines draw, bars grow, figures count up; off with reduced motion, visible without JS). The section nav sticks under the header and follows it when it hides.\n\n### 1.7.5\n\nGoogle Tag Manager container replaced: `GTM-PJ68GND6` (was `GTM-KNDFD5GH`), same snippet after the footer.\n';
+`, ye = '# Leaux Altitude\n\nDedicated AgentCMS theme for leaux.ovh. Ridgelines pass in front of the home title, each section is a summit on an orientation table, each post gets a contour map generated from its slug, and a reading climb follows the scroll.\n\nSection slugs and colors live in `src/rubrics.ts` and `src/theme.css` (`[data-rubric]`). Hero texts are editable on the theme settings page.\n\n## Custom fields\n\n| Field | Type | Effect |\n|---|---|---|\n| `header-photo` | yes / no | On a post with a featured image, `true` puts the image behind the header, with a parallax on scroll, instead of the contour map. The image is then not repeated under the header. |\n| `toc` | yes / no | `true` adds a table of contents built from the body\'s `h2` (numbered) and `h3` (indented); the headings get ids. Wide screens (≥ 1200 px): the text moves left, aligned with the title, and the contents stay open in a sticky column on the right, current section highlighted and the rail filling as you read. Narrower: a sticky bar under the header that shows the current section and a reading progress line, and drops the list down on tap. Without JS: an open list above the text. Shown only with at least 2 headings. |\n\n## Article components (raw HTML in Markdown)\n\n- Video card (YouTube link with thumbnail, no embed): `<div class="lx-video"><a class="lx-video__thumb" href="https://www.youtube.com/watch?v=ID" aria-label="Regarder « Titre » sur YouTube"><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" loading="lazy"></a><div><p class="lx-video__meta">Chaîne · 18 min · en anglais</p><p class="lx-video__title"><a href="https://www.youtube.com/watch?v=ID">Titre</a></p><p>Résumé…</p></div></div>`.\n- En bref (key points, first block of a long post): `<aside class="lx-brief" aria-label="En bref"><p class="lx-brief__tag">En bref</p><ul><li>… <strong>…</strong></li></ul></aside>`.\n\n- Pull quote: `<figure class="lx-pullquote"><blockquote><p>…</p></blockquote></figure>` (optional `<figcaption>`).\n- Case box: `<aside class="lx-case"><p class="lx-case__tag">Cas réel · date</p><p class="lx-case__title">…</p><p>…</p><p class="lx-case__src">Source : <a href="…">…</a></p></aside>`.\n- Key figures: `<div class="lx-stats"><div><strong>48 %</strong><span>…</span></div>…</div>`, optionally followed by `<p class="lx-case__src">Source : …</p>`.\n- Bar chart: `<figure class="lx-chart"><p class="lx-chart__title">…</p><p class="lx-chart__sub">…</p><div class="lx-chart__cols" style="--n:9"><div class="lx-chart__col is-lab" style="--v:.4" title="2020 : 18 322"><div class="lx-chart__bar"></div><span class="lx-chart__val">18 322</span></div>…</div><div class="lx-chart__axis" style="--n:9"><span>2020</span>…</div><p class="lx-case__src">Source : …</p></figure>`. `--v` is the bar height (0–1). Column modifiers: `is-hi` (highlighted), `is-part` (hatched, partial period), `is-lab` (value always shown; others on hover). Axis labels with `is-minor` hide on phones.\n- Paired horizontal bars: `<div class="lx-chart__rows"><div class="lx-chart__row"><span>Label</span><div class="lx-chart__hb" style="--v:.3"><i></i>1 200 <em>2025</em></div><div class="lx-chart__hb is-hi" style="--v:.8"><i></i>3 400 <em>2026</em></div></div></div>` with a `<ul class="lx-chart__legend"><li><i></i>2025</li><li><i class="is-hi"></i>2026</li></ul>`.\n\n## Section pages (1.6.0)\n\nThe band of each section page features its latest post: image as background (rubric-tinted gradient), kicker « Rubrique — Dernier article », title, excerpt, « Lire l\'article » button, date and reading time, ridge edge kept. The other posts follow under « Articles précédents ». The h1 of the page is the logo, with the section name visually hidden; `<title>` and meta description still come from the category.\n\n## Home (1.7.0)\n\nNewest post in the band (same design as section pages), one block per section (newest post large, two more beside it, link « Toute la rubrique »), « Mes projets » as round logos, « Par où monter ? » at the bottom. Project fields on posts of « Mes projets »: `project` (name), `project-logo` (URL of the `square` image format), `project-tagline` (optional). New image format `square` (320×320).\n\n## Home data (1.7.1)\n\nThe manifest sets `homeCategoryPosts: 12`: AgentCMS ≥ 0.4.4 passes the newest 12 posts of every category to the home (`props.categories`), used for the section blocks and the projects. `postsPerPage` no longer has to be large. Older AgentCMS: fallback on `props.posts`.\n\n## Transitions and parallax (1.7.2)\n\nThe list → post transition starts from the feature band, the home cards and the project logos too (`lxVtPair` in BaseLayout\'s head script). The band parallax uses CSS scroll-driven animations (off the main thread, smooth on phones); the JS version is a fallback for mouse users on browsers without them.\n\n\n### 1.7.3\n\nThe bands\' view timeline uses `view-timeline-inset: 0`. With the default (`auto`) it took html\'s `scroll-padding-top` (88 px, 132 px on posts with a table of contents), so the parallax had already started at load and the header photo sat ~27 px below the site header.\n\n### 1.7.4\n\nPost and page titles (`.lx-band--article h1`) use the same size as the home\'s featured title (`.lx-feature__title`): `clamp(2.5rem, 5.2vw, 5rem)`, 18ch wide — 75 px instead of 104 px at 1440 px. The 2.5rem floor keeps phones at 40 px.\n\n### 1.8.10\n\n- Same fix as announced for 1.8.9, actually shipped (the 1.8.9 build missed the code change).\n\n### 1.8.9\n\n- The « Bouger avec le téléphone » chip only shows on touch screens (`pointer: coarse`): desktop Chrome also exposes `DeviceOrientationEvent.requestPermission`.\n\n### 1.8.8\n\n- « Récit au scroll » (field `scroll-story: true`): each run of consecutive images in the body (figure.lx-3d, or a paragraph holding only an image) becomes a tall section with a sticky full-screen stage. While it is pinned the image grows from the column width to full screen, the next images of the run slide over it, then the last one shrinks back and the text resumes. Images far from the screen\'s shape are shown whole on a blurred copy of themselves. A still copy carries the transforms; a 3D photo fades in over it once settled full screen (the Agent3D player must never be scaled). Off with reduced motion.\n\n### 1.8.7\n\n- 3D post header: field `header-3d` = folder of an Agent3D export on the site (`/agent3d/<name>/`, with `scene.json` and a `scene-wide.json` framed larger for headers wider than 1.95:1). On landscape screens ≥ 768 px, after the page load, the header photo becomes the poster of that scene under the readability veils; the text lets the pointer through. Phones in portrait keep the photo (the header there is much taller than the photo). Needs `header-photo: true`.\n\n### 1.8.6\n\n- 3D photos on iOS Safari: the device tilt needs `DeviceOrientationEvent.requestPermission()` from a tap, which the Agent3D player never calls. A « Bouger avec le téléphone » chip (iOS only) on each 3D photo asks once and disappears everywhere when granted; later pages of the same tab session renew the permission on the first tap.\n\n### 1.8.5\n\n- 3D photos (Agent3D) in post bodies, sanitizer-proof: the body holds `<figure class="lx-3d" data-3d-src="…/scene.json" data-3d-runtime="…/agent3d-photo.js" data-3d-aspect="4:3" style="aspect-ratio:4/3"><img src="…/poster.webp" alt="…" loading="lazy"></figure>` (AgentCMS drops unknown elements such as `<agent3d-scene>` when it sanitizes a body). `menu-loader.js` loads the player module with the first figure that comes within 600 px of the viewport and builds the `<agent3d-scene>` around the image (its poster) only then.\n\n### 1.8.4\n\n- First version of the lazy 3D photos (`<agent3d-scene data-src>` in the body; replaced by 1.8.5 because the sanitizer strips the element).\n\n### 1.8.3\n\n- Every photo band (post headers too) gets the home band\'s veil: dark on the text side (left on wide screens, bottom on phones), clear elsewhere. Images are uploaded untouched.\n\n### 1.8.2\n\n- Home `<title>`: « <site title> — IA, transformation et projets tech » (`homeTitle` in i18n.ts).\n- `data-nosnippet` on the featured-post labels, the header menu and the footer, so Google builds snippets from the meta description and the content; a space between the rubric chip and « Dernier article ».\n- Footer: optional portrait in a gradient ring next to the name (theme setting `footer.portrait`, a square image URL), the name on two lines beside it.\n- Field `photo-shade` (boolean): stronger veil over the hero, for light images or images with text.\n\n### 1.8.1\n\n- Home: an « Observatoire IA » block after « Mes projets », shown while the header menu links to `observatoire-ia.html`. Its 6 key figures and update date are copied at runtime from the published page (`.lx-obs__kpis`, `.lx-obs__updated`), each linking to its section, so the block follows every refresh of the page with no home regeneration.\n- Home: « Passions » moved to the last block.\n\n### 1.8.0\n\nObservatoire de l\'IA (page with the custom field `dashboard: true`): compact header (rubric chip « Observatoire », update date from the field `obs-updated`, title and lead side by side), full-width body outside the prose column, `.lx-obs` dashboard components (key figures with sparklines, per-section accents, line / column / bar / scatter charts in plain HTML + SVG, data tables), hover tooltips and a scroll reveal (lines draw, bars grow, figures count up; off with reduced motion, visible without JS). The section nav sticks under the header and follows it when it hides.\n\n### 1.7.5\n\nGoogle Tag Manager container replaced: `GTM-PJ68GND6` (was `GTM-KNDFD5GH`), same snippet after the footer.\n';
 function j(n, t) {
-  const a = pe.getFixedT(xe(t || n.settings.language || "en"), "theme-leaux-altitude");
+  const a = xe.getFixedT(he(t || n.settings.language || "en"), "theme-leaux-altitude");
   return (r) => a(`public.${r}`);
 }
-const H = [
+const P = [
   { slug: "edito", name: "Édito", x: 90, height: 0.62 },
   { slug: "news-tech-ia", name: "News tech IA", x: 68, height: 0.8 },
   { slug: "mes-projets", name: "Mes projets", x: 29, height: 0.74 },
   { slug: "passions", name: "Passions", x: 49, height: 0.98 },
   { slug: "transition-ia", name: "Transition IA", x: 10, height: 0.66 }
 ];
-function O(n) {
+function W(n) {
   var a;
   if (!n) return;
   const t = n.replace(/^\/+/, "");
-  return (a = H.find((r) => t === r.slug || t.startsWith(r.slug + "/"))) == null ? void 0 : a.slug;
+  return (a = P.find((r) => t === r.slug || t.startsWith(r.slug + "/"))) == null ? void 0 : a.slug;
 }
-function G({ items: n, currentPath: t }) {
+function L(n) {
+  return n == null ? void 0 : n.replace(/(^|\/)index\.html(?=$|[?#])/, "$1");
+}
+function Y({ items: n, currentPath: t }) {
   return /* @__PURE__ */ e("ul", { children: n.map((a) => {
-    const r = t !== void 0 && a.href === `/${t}`;
+    const r = t !== void 0 && L(a.href) === L(`/${t}`);
     return /* @__PURE__ */ l("li", { children: [
-      /* @__PURE__ */ e("a", { href: a.href, "aria-current": r ? "page" : void 0, children: a.label }),
-      a.children && a.children.length > 0 && /* @__PURE__ */ e(G, { items: a.children, currentPath: t })
+      /* @__PURE__ */ e("a", { href: L(a.href), "aria-current": r ? "page" : void 0, children: a.label }),
+      a.children && a.children.length > 0 && /* @__PURE__ */ e(Y, { items: a.children, currentPath: t })
     ] }, a.id);
   }) });
 }
-function ye({ site: n, currentPath: t, locale: a }) {
+function ke({ site: n, currentPath: t, locale: a }) {
   var c;
-  const r = j(n, a), i = ((c = n.settings.enabledPlugins) == null ? void 0 : c["agentcms-search"]) !== !1, o = H.find((p) => new RegExp(`^${p.slug}/(index\\.html|page/\\d+(/index)?\\.html)?$`).test(t ?? "")), s = t === "index.html" || `/${t}` === (n.homePath ?? "/index.html"), d = /* @__PURE__ */ l("a", { className: "lx-brand", href: n.homePath ?? "/index.html", children: [
+  const r = j(n, a), i = ((c = n.settings.enabledPlugins) == null ? void 0 : c["agentcms-search"]) !== !1, o = P.find((p) => new RegExp(`^${p.slug}/(index\\.html|page/\\d+(/index)?\\.html)?$`).test(t ?? "")), s = t === "index.html" || `/${t}` === (n.homePath ?? "/index.html"), d = /* @__PURE__ */ l("a", { className: "lx-brand", href: L(n.homePath ?? "/index.html"), children: [
     /* @__PURE__ */ e("svg", { viewBox: "0 0 34 22", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: "M1 21 12 4l6 9 4-6 11 14z" }) }),
     o && /* @__PURE__ */ l("span", { className: "lx-sr", children: [
       o.name,
@@ -1536,7 +1540,7 @@ function ye({ site: n, currentPath: t, locale: a }) {
   ] });
   return /* @__PURE__ */ l("header", { className: "lx-header", children: [
     o || s ? /* @__PURE__ */ e("h1", { className: "lx-brand-h", children: d }) : d,
-    /* @__PURE__ */ e("nav", { id: "lx-nav", className: "lx-nav", "aria-label": r("mainNav"), "data-cms-menu": "header", "data-nosnippet": "", children: /* @__PURE__ */ e(G, { items: n.resolvedMenus.header, currentPath: t }) }),
+    /* @__PURE__ */ e("nav", { id: "lx-nav", className: "lx-nav", "aria-label": r("mainNav"), "data-cms-menu": "header", "data-nosnippet": "", children: /* @__PURE__ */ e(Y, { items: n.resolvedMenus.header, currentPath: t }) }),
     /* @__PURE__ */ l("div", { className: "lx-header__tools", children: [
       /* @__PURE__ */ e("div", { "data-cms-langswitch": "header" }),
       i && /* @__PURE__ */ e("button", { className: "lx-iconbtn", type: "button", "data-cms-search": !0, "aria-label": r("search"), children: /* @__PURE__ */ l("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
@@ -1547,32 +1551,32 @@ function ye({ site: n, currentPath: t, locale: a }) {
     ] })
   ] });
 }
-const ie = {
+const re = {
   hero: {
     firstLine: "Frédéric",
     secondLine: "Leaux",
     tagline: "Ce que l'IA change au travail, ce que je construis, et ce que je vais chercher en montagne."
   }
-}, ke = {
+}, Ne = {
   "hero.firstLine": { description: "First line of the giant home title." },
   "hero.secondLine": { description: "Second line of the giant home title." },
   "hero.tagline": { description: "Sentence shown above the home title." },
   "footer.portrait": { description: "URL of a square portrait (e.g. a media's /media/…/square.webp) shown in a ring next to the name in the footer. Empty: name only." }
 };
-function Ne(n) {
+function Se(n) {
   var a;
   const t = (a = n == null ? void 0 : n.footer) == null ? void 0 : a.portrait;
   return typeof t == "string" && t.trim() ? t.trim() : void 0;
 }
-function Q(n) {
-  return { ...ie.hero, ...(n == null ? void 0 : n.hero) ?? {} };
+function ee(n) {
+  return { ...re.hero, ...(n == null ? void 0 : n.hero) ?? {} };
 }
 function N(n) {
   let t = 2166136261;
   for (let a = 0; a < n.length; a++) t = Math.imul(t ^ n.charCodeAt(a), 16777619);
   return t >>> 0;
 }
-function Y(n) {
+function J(n) {
   let t = n | 0;
   return () => {
     t = t + 1831565813 | 0;
@@ -1580,24 +1584,24 @@ function Y(n) {
     return a = a + Math.imul(a ^ a >>> 7, 61 | a) ^ a, ((a ^ a >>> 14) >>> 0) / 4294967296;
   };
 }
-function J(n) {
-  const t = Y(n), a = 64, r = Array.from({ length: a * a }, () => t()), i = (s, d) => r[(d % a + a) % a * a + (s % a + a) % a], o = (s) => s * s * (3 - 2 * s);
+function V(n) {
+  const t = J(n), a = 64, r = Array.from({ length: a * a }, () => t()), i = (s, d) => r[(d % a + a) % a * a + (s % a + a) % a], o = (s) => s * s * (3 - 2 * s);
   return (s, d) => {
     const c = Math.floor(s), p = Math.floor(d), x = o(s - c), h = o(d - p), f = i(c, p) * (1 - x) + i(c + 1, p) * x, _ = i(c, p + 1) * (1 - x) + i(c + 1, p + 1) * x;
     return f * (1 - h) + _ * h;
   };
 }
 const M = (n) => Math.round(n * 10) / 10;
-function Se(n, t, a, r, i = 14) {
-  const o = J(n), s = Y(n ^ 2654435769), d = Math.round(r * a / t), c = [0, 1, 2].map(() => ({ x: 0.15 + s() * 0.7, y: 0.15 + s() * 0.7, s: 0.03 + s() * 0.07, a: 0.5 + s() * 0.7 })), p = t / a, x = [];
+function ze(n, t, a, r, i = 14) {
+  const o = V(n), s = J(n ^ 2654435769), d = Math.round(r * a / t), c = [0, 1, 2].map(() => ({ x: 0.15 + s() * 0.7, y: 0.15 + s() * 0.7, s: 0.03 + s() * 0.07, a: 0.5 + s() * 0.7 })), p = t / a, x = [];
   let h = 1 / 0, f = -1 / 0;
   for (let v = 0; v <= d; v++)
     for (let y = 0; y <= r; y++) {
       const E = y / r, b = v / d;
       let g = o(E * 3 * p, b * 3) * 0.6 + o(E * 7 * p, b * 7) * 0.18;
       for (const z of c) {
-        const L = (E - z.x) * p, q = b - z.y;
-        g += z.a * Math.exp(-(L * L + q * q) / (2 * z.s));
+        const q = (E - z.x) * p, T = b - z.y;
+        g += z.a * Math.exp(-(q * q + T * T) / (2 * z.s));
       }
       x.push(g), g < h && (h = g), g > f && (f = g);
     }
@@ -1606,21 +1610,21 @@ function Se(n, t, a, r, i = 14) {
     const y = h + (f - h) * v / i, E = v % 4 === 0 ? w : m;
     for (let b = 0; b < d; b++)
       for (let g = 0; g < r; g++) {
-        const z = u(g, b), L = u(g + 1, b), q = u(g + 1, b + 1), $ = u(g, b + 1), A = [], T = (k, C, V, X, de, ce) => {
-          if (k < y != C < y) {
-            const K = (y - k) / (C - k);
-            A.push([(V + (de - V) * K) * _, (X + (ce - X) * K) * S]);
+        const z = u(g, b), q = u(g + 1, b), T = u(g + 1, b + 1), F = u(g, b + 1), A = [], C = (k, H, X, K, ce, pe) => {
+          if (k < y != H < y) {
+            const Z = (y - k) / (H - k);
+            A.push([(X + (ce - X) * Z) * _, (K + (pe - K) * Z) * S]);
           }
         };
-        T(z, L, g, b, g + 1, b), T(L, q, g + 1, b, g + 1, b + 1), T($, q, g, b + 1, g + 1, b + 1), T(z, $, g, b, g, b + 1);
+        C(z, q, g, b, g + 1, b), C(q, T, g + 1, b, g + 1, b + 1), C(F, T, g, b + 1, g + 1, b + 1), C(z, F, g, b, g, b + 1);
         for (let k = 0; k + 1 < A.length; k += 2)
           E.push(`M${M(A[k][0])} ${M(A[k][1])}L${M(A[k + 1][0])} ${M(A[k + 1][1])}`);
       }
   }
   return { minor: m.join(""), major: w.join("") };
 }
-function ee(n, t, a, r = 90) {
-  const i = J(n);
+function te(n, t, a, r = 90) {
+  const i = V(n);
   let o = "";
   for (let s = 0; s <= r; s++) {
     const d = s / r, c = a * (0.92 - 0.78 * Math.pow(d, 1.3) + (i(d * 7, 3) - 0.5) * 0.34 * Math.sin(Math.PI * d) + (i(d * 19, 8) - 0.5) * 0.1 * Math.sin(Math.PI * d));
@@ -1628,8 +1632,8 @@ function ee(n, t, a, r = 90) {
   }
   return o;
 }
-function P(n, t, a, r = 70) {
-  const i = J(n);
+function I(n, t, a, r = 70) {
+  const i = V(n);
   let o = `M0 ${a}`;
   for (let s = 0; s <= r; s++) {
     const d = s / r, c = i(d * 5, 2) * 0.7 + i(d * 17, 5) * 0.3;
@@ -1637,8 +1641,8 @@ function P(n, t, a, r = 70) {
   }
   return `${o}L${t} ${a}Z`;
 }
-function ze(n, t, a, r, i) {
-  const o = Y(n), s = (u) => {
+function Me(n, t, a, r, i) {
+  const o = J(n), s = (u) => {
     const m = [];
     for (let v = 1; v <= 9; v++) {
       const y = v / 9, E = v === 9 ? 0 : (o() - 0.5) * 0.09;
@@ -1654,24 +1658,24 @@ function ze(n, t, a, r, i) {
   const f = (u) => u.map((m, w) => `${w ? "L" : "M"}${M(m[0])} ${M(m[1])}`).join(""), _ = [...d.slice().reverse(), [t, a], ...c], S = [[t, a], ...c, ...p.slice().reverse()];
   return { lit: `${f(_)}Z`, shade: `${f(S)}Z` };
 }
-function Me({ site: n, locale: t }) {
-  const a = j(n, t), r = Ne(n.themeConfig);
+function je({ site: n, locale: t }) {
+  const a = j(n, t), r = Se(n.themeConfig);
   return /* @__PURE__ */ l("footer", { className: "lx-footer", "data-nosnippet": "", children: [
-    /* @__PURE__ */ e("svg", { className: "lx-footer__ridge", viewBox: "0 0 1600 120", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: P(N("footer"), 1600, 120) }) }),
+    /* @__PURE__ */ e("svg", { className: "lx-footer__ridge", viewBox: "0 0 1600 120", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: I(N("footer"), 1600, 120) }) }),
     /* @__PURE__ */ l("div", { className: "lx-footer__body", children: [
       /* @__PURE__ */ l("p", { className: "lx-footer__name", children: [
         r && /* @__PURE__ */ e("span", { className: "lx-footer__portrait", children: /* @__PURE__ */ e("img", { src: r, alt: "", loading: "lazy", width: 320, height: 320 }) }),
         /* @__PURE__ */ e("span", { children: n.settings.title })
       ] }),
-      /* @__PURE__ */ e("nav", { "aria-label": a("footerNav"), "data-cms-menu": "footer", children: /* @__PURE__ */ e(G, { items: n.resolvedMenus.footer }) }),
+      /* @__PURE__ */ e("nav", { "aria-label": a("footerNav"), "data-cms-menu": "footer", children: /* @__PURE__ */ e(Y, { items: n.resolvedMenus.footer }) }),
       /* @__PURE__ */ e("div", { "data-cms-langswitch": "footer" }),
       /* @__PURE__ */ e("p", { className: "lx-footer__note", children: /* @__PURE__ */ e("a", { href: "https://github.com/fleox/agentcms", rel: "noopener", children: a("publishedWith") }) })
     ] })
   ] });
 }
-const je = 'window.lxVtPair=function(p){var q=[[".lx-feature__title a",function(a){var b=a.closest(".lx-band");return[b&&b.querySelector(".lx-band__art"),a.closest("h2")]}],[".lx-way__art,.lx-card__art",function(a){return[a,a.parentNode.querySelector("h3")]}],[".lx-projects__list a",function(a){return[a.querySelector(".lx-projects__logo"),a.querySelector(".lx-projects__name")]}]];for(var k=0;k<q.length;k++){var l=document.querySelectorAll(q[k][0]);for(var i=0;i<l.length;i++)if(l[i].pathname===p)return q[k][1](l[i])}return null};window.lxVtName=function(r){if(!r)return function(){};if(r[0])r[0].style.viewTransitionName="lx-art";if(r[1])r[1].style.viewTransitionName="lx-title";return function(){if(r[0])r[0].style.viewTransitionName="";if(r[1])r[1].style.viewTransitionName=""}};addEventListener("pagereveal",function(e){var n=window.navigation,f=n&&n.activation&&n.activation.from;if(!e.viewTransition||!f||!f.url)return;var c=lxVtName(lxVtPair(new URL(f.url).pathname));e.viewTransition.finished.finally(c)});if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("lx-obs-anim");setTimeout(function(){if(!window.lxObsReady)document.documentElement.classList.remove("lx-obs-anim")},3000)}', Ee = "GTM-PJ68GND6", Ae = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());";
-function Le({ site: n, pageTitle: t, pageDescription: a, ogImage: r, currentPath: i, currentLocale: o, children: s }) {
-  const d = o || n.settings.language || "en", c = n.settings.title || "", p = t ? t.includes(c) ? t : `${t} — ${c}` : `${c} — ${j(n, d)("homeTitle")}`, x = n.settings.baseUrl && i ? ne(n.settings.baseUrl, i) : void 0;
+const Ee = 'window.lxVtPair=function(p){var q=[[".lx-feature__title a",function(a){var b=a.closest(".lx-band");return[b&&b.querySelector(".lx-band__art"),a.closest("h2")]}],[".lx-way__art,.lx-card__art",function(a){return[a,a.parentNode.querySelector("h3")]}],[".lx-projects__list a",function(a){return[a.querySelector(".lx-projects__logo"),a.querySelector(".lx-projects__name")]}]];for(var k=0;k<q.length;k++){var l=document.querySelectorAll(q[k][0]);for(var i=0;i<l.length;i++)if(l[i].pathname===p)return q[k][1](l[i])}return null};window.lxVtName=function(r){if(!r)return function(){};if(r[0])r[0].style.viewTransitionName="lx-art";if(r[1])r[1].style.viewTransitionName="lx-title";return function(){if(r[0])r[0].style.viewTransitionName="";if(r[1])r[1].style.viewTransitionName=""}};addEventListener("pagereveal",function(e){var n=window.navigation,f=n&&n.activation&&n.activation.from;if(!e.viewTransition||!f||!f.url)return;var c=lxVtName(lxVtPair(new URL(f.url).pathname));e.viewTransition.finished.finally(c)});if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("lx-obs-anim");setTimeout(function(){if(!window.lxObsReady)document.documentElement.classList.remove("lx-obs-anim")},3000)}', Ae = "GTM-PJ68GND6", Le = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());";
+function qe({ site: n, pageTitle: t, pageDescription: a, ogImage: r, currentPath: i, currentLocale: o, children: s }) {
+  const d = o || n.settings.language || "en", c = n.settings.title || "", p = t ? t.includes(c) ? t : `${t} — ${c}` : `${c} — ${j(n, d)("homeTitle")}`, x = n.settings.baseUrl && i ? ae(n.settings.baseUrl, i) : void 0;
   return /* @__PURE__ */ l("html", { lang: d, children: [
     /* @__PURE__ */ l("head", { children: [
       /* @__PURE__ */ e("meta", { charSet: "utf-8" }),
@@ -1686,36 +1690,36 @@ function Le({ site: n, pageTitle: t, pageDescription: a, ogImage: r, currentPath
       x && /* @__PURE__ */ e("meta", { property: "og:url", content: x }),
       /* @__PURE__ */ e("link", { rel: "stylesheet", href: `/${n.themeCssPath}` }),
       /* @__PURE__ */ e("link", { rel: "expect", href: "#lx-end", blocking: "render" }),
-      /* @__PURE__ */ e("script", { dangerouslySetInnerHTML: { __html: je } }),
+      /* @__PURE__ */ e("script", { dangerouslySetInnerHTML: { __html: Ee } }),
       /* @__PURE__ */ e("script", { src: "/theme-assets/leaux-altitude-menu.js", defer: !0 }),
       /* @__PURE__ */ e("meta", { name: "x-cms-head-extra" })
     ] }),
     /* @__PURE__ */ l("body", { className: "lx", children: [
-      /* @__PURE__ */ e(ye, { site: n, currentPath: i, locale: d }),
+      /* @__PURE__ */ e(ke, { site: n, currentPath: i, locale: d }),
       /* @__PURE__ */ e("main", { children: s }),
       /* @__PURE__ */ e("span", { id: "lx-end" }),
-      /* @__PURE__ */ e(Me, { site: n, locale: d }),
-      /* @__PURE__ */ e("script", { async: !0, src: `https://www.googletagmanager.com/gtm.js?id=${Ee}` }),
-      /* @__PURE__ */ e("script", { dangerouslySetInnerHTML: { __html: Ae } }),
+      /* @__PURE__ */ e(je, { site: n, locale: d }),
+      /* @__PURE__ */ e("script", { async: !0, src: `https://www.googletagmanager.com/gtm.js?id=${Ae}` }),
+      /* @__PURE__ */ e("script", { dangerouslySetInnerHTML: { __html: Le } }),
       /* @__PURE__ */ e("script", { type: "application/x-cms-body-end" })
     ] })
   ] });
 }
-function I({ seed: n, width: t = 480, height: a = 300, cols: r = 44, className: i }) {
-  const o = Se(N(n), t, a, r);
+function B({ seed: n, width: t = 480, height: a = 300, cols: r = 44, className: i }) {
+  const o = ze(N(n), t, a, r);
   return /* @__PURE__ */ l("svg", { className: `lx-topo ${i ?? ""}`, viewBox: `0 0 ${t} ${a}`, preserveAspectRatio: "xMidYMid slice", "aria-hidden": "true", children: [
     /* @__PURE__ */ e("path", { className: "lx-topo__minor", d: o.minor }),
     /* @__PURE__ */ e("path", { className: "lx-topo__major", d: o.major })
   ] });
 }
-function qe(n) {
+function Te(n) {
   return Math.max(1, Math.round(n.contentMarkdown.trim().split(/\s+/).length / 220));
 }
-function re({ site: n, post: t, rubric: a, label: r, edgeSeed: i }) {
+function oe({ site: n, post: t, rubric: a, label: r, edgeSeed: i }) {
   var d;
-  const o = j(n), s = t ? B(t.hero, "large") : void 0;
+  const o = j(n), s = t ? $(t.hero, "large") : void 0;
   return /* @__PURE__ */ l("header", { className: `lx-band lx-band--category lx-band--feature${s ? " lx-band--photo" : ""}`, "data-rubric": a, "data-shade": s && ((d = t == null ? void 0 : t.fields) == null ? void 0 : d["photo-shade"]) === !0 ? "" : void 0, children: [
-    s ? /* @__PURE__ */ e("div", { className: "lx-band__art lx-band__photo", "aria-hidden": "true", children: /* @__PURE__ */ e("img", { src: s, alt: "", fetchPriority: "high" }) }) : /* @__PURE__ */ e(I, { seed: (t == null ? void 0 : t.slug) ?? i, width: 1600, height: 720, cols: 110, className: "lx-band__art" }),
+    s ? /* @__PURE__ */ e("div", { className: "lx-band__art lx-band__photo", "aria-hidden": "true", children: /* @__PURE__ */ e("img", { src: s, alt: "", fetchPriority: "high" }) }) : /* @__PURE__ */ e(B, { seed: (t == null ? void 0 : t.slug) ?? i, width: 1600, height: 720, cols: 110, className: "lx-band__art" }),
     /* @__PURE__ */ e("div", { className: "lx-band__inner", children: t ? /* @__PURE__ */ l("article", { className: "lx-feature", children: [
       /* @__PURE__ */ l("p", { className: "lx-feature__kicker", "data-nosnippet": "", children: [
         r && /* @__PURE__ */ e("span", { className: "lx-feature__rubric", children: r }),
@@ -1732,56 +1736,56 @@ function re({ site: n, post: t, rubric: a, label: r, edgeSeed: i }) {
         /* @__PURE__ */ l("p", { className: "lx-band__count", children: [
           t.dateLabel && /* @__PURE__ */ e("span", { children: t.dateLabel }),
           /* @__PURE__ */ l("span", { children: [
-            qe(t),
+            Te(t),
             " ",
             o("minutes")
           ] })
         ] })
       ] })
     ] }) : /* @__PURE__ */ e("p", { className: "lx-band__lead", children: o("empty") }) }),
-    /* @__PURE__ */ e("svg", { className: "lx-band__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: P(N(i), 1600, 90) }) })
+    /* @__PURE__ */ e("svg", { className: "lx-band__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: I(N(i), 1600, 90) }) })
   ] });
 }
-function Te({ site: n }) {
+function Ce({ site: n }) {
   const t = j(n), a = 1600, r = 620;
   return /* @__PURE__ */ l("section", { className: "lx-pano", "aria-labelledby": "lx-pano-title", children: [
-    /* @__PURE__ */ e("svg", { className: "lx-pano__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: P(N("pano-top"), 1600, 90) }) }),
+    /* @__PURE__ */ e("svg", { className: "lx-pano__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: I(N("pano-top"), 1600, 90) }) }),
     /* @__PURE__ */ e("h2", { id: "lx-pano-title", className: "lx-pano__title", children: t("sections") }),
     /* @__PURE__ */ l("div", { className: "lx-pano__stage", children: [
-      /* @__PURE__ */ e("svg", { viewBox: `0 0 ${a} ${r}`, preserveAspectRatio: "xMidYMax slice", "aria-hidden": "true", children: H.map((i) => {
-        const o = ze(N(i.slug), i.x / 100 * a, r * (1 - i.height * 0.86), r + 10, 300 + i.height * 170);
-        return /* @__PURE__ */ e("a", { href: `/${i.slug}/index.html`, tabIndex: -1, children: /* @__PURE__ */ l("g", { className: "lx-peak", "data-rubric": i.slug, "data-peak": i.slug, children: [
+      /* @__PURE__ */ e("svg", { viewBox: `0 0 ${a} ${r}`, preserveAspectRatio: "xMidYMax slice", "aria-hidden": "true", children: P.map((i) => {
+        const o = Me(N(i.slug), i.x / 100 * a, r * (1 - i.height * 0.86), r + 10, 300 + i.height * 170);
+        return /* @__PURE__ */ e("a", { href: `/${i.slug}/`, tabIndex: -1, children: /* @__PURE__ */ l("g", { className: "lx-peak", "data-rubric": i.slug, "data-peak": i.slug, children: [
           /* @__PURE__ */ e("path", { className: "lx-peak__lit", d: o.lit }),
           /* @__PURE__ */ e("path", { className: "lx-peak__shade", d: o.shade })
         ] }) }, i.slug);
       }) }),
-      /* @__PURE__ */ e("ul", { className: "lx-pano__labels", children: [...H].sort((i, o) => i.x - o.x).map((i) => /* @__PURE__ */ e("li", { "data-rubric": i.slug, "data-label": i.slug, style: { left: `${i.x}%`, top: `${100 - i.height * 86}%` }, children: /* @__PURE__ */ l("a", { href: `/${i.slug}/index.html`, children: [
+      /* @__PURE__ */ e("ul", { className: "lx-pano__labels", children: [...P].sort((i, o) => i.x - o.x).map((i) => /* @__PURE__ */ e("li", { "data-rubric": i.slug, "data-label": i.slug, style: { left: `${i.x}%`, top: `${100 - i.height * 86}%` }, children: /* @__PURE__ */ l("a", { href: `/${i.slug}/`, children: [
         /* @__PURE__ */ e("strong", { children: i.name }),
         /* @__PURE__ */ e("span", { children: t(`r.${i.slug}`) })
       ] }) }, i.slug)) })
     ] })
   ] });
 }
-function W({ data: n }) {
+function U({ data: n }) {
   return /* @__PURE__ */ e("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(n).replace(/</g, "\\u003c") } });
 }
-function F(n, t) {
-  return n.settings.baseUrl ? ne(n.settings.baseUrl, t) : void 0;
+function D(n, t) {
+  return n.settings.baseUrl ? ae(n.settings.baseUrl, t) : void 0;
 }
-function U(n, t) {
+function G(n, t) {
   const a = (t == null ? void 0 : t.displayName) || n.settings.title || "", r = ((t == null ? void 0 : t.socials) ?? []).map((i) => i.url).filter(Boolean);
   return {
     "@type": "Person",
     name: a,
-    url: F(n, "qui-suis-je.html"),
+    url: D(n, "qui-suis-je.html"),
     ...t != null && t.title ? { jobTitle: t.title } : {},
     ...r.length ? { sameAs: r } : {}
   };
 }
-function Ce({ site: n }) {
-  const t = F(n, "");
+function He({ site: n }) {
+  const t = D(n, "");
   return /* @__PURE__ */ e(
-    W,
+    U,
     {
       data: {
         "@context": "https://schema.org",
@@ -1790,21 +1794,21 @@ function Ce({ site: n }) {
         description: n.settings.description,
         url: t,
         inLanguage: n.settings.language || "fr",
-        author: U(n)
+        author: G(n)
       }
     }
   );
 }
-function He({ site: n, post: t, author: a, hero: r, primaryTerm: i }) {
+function Pe({ site: n, post: t, author: a, hero: r, primaryTerm: i }) {
   var x;
-  const o = F(n, he({ post: t, primaryTerm: i })), s = new Date(R(t)).toISOString(), d = t.updatedAt ? R({ updatedAt: t.updatedAt }) : 0, c = B(r, "large"), p = [
-    { name: n.settings.title, item: F(n, "") },
-    ...i ? [{ name: i.name, item: F(n, ae(i)) }] : [],
+  const o = D(n, me({ post: t, primaryTerm: i })), s = new Date(O(t)).toISOString(), d = t.updatedAt ? O({ updatedAt: t.updatedAt }) : 0, c = $(r, "large"), p = [
+    { name: n.settings.title, item: D(n, "") },
+    ...i ? [{ name: i.name, item: D(n, ie(i)) }] : [],
     { name: t.title, item: o }
   ];
-  return /* @__PURE__ */ l(D, { children: [
+  return /* @__PURE__ */ l(R, { children: [
     /* @__PURE__ */ e(
-      W,
+      U,
       {
         data: {
           "@context": "https://schema.org",
@@ -1815,16 +1819,16 @@ function He({ site: n, post: t, author: a, hero: r, primaryTerm: i }) {
           mainEntityOfPage: o,
           inLanguage: n.settings.language || "fr",
           datePublished: s,
-          dateModified: d > R(t) ? new Date(d).toISOString() : s,
+          dateModified: d > O(t) ? new Date(d).toISOString() : s,
           ...c ? { image: c } : {},
           ...i ? { articleSection: i.name } : {},
-          author: U(n, a),
-          publisher: U(n, a)
+          author: G(n, a),
+          publisher: G(n, a)
         }
       }
     ),
     /* @__PURE__ */ e(
-      W,
+      U,
       {
         data: {
           "@context": "https://schema.org",
@@ -1835,26 +1839,26 @@ function He({ site: n, post: t, author: a, hero: r, primaryTerm: i }) {
     )
   ] });
 }
-const Pe = ["transition-ia", "mes-projets", "observatoire", "news-tech-ia", "edito", "passions"], Ie = "observatoire-ia.html", Be = 3, $e = 12;
-function oe({ rubric: n, t, id: a }) {
+const Ie = ["transition-ia", "mes-projets", "observatoire", "news-tech-ia", "edito", "passions"], Be = "observatoire-ia.html", $e = 3, Fe = 12;
+function le({ rubric: n, t, id: a }) {
   return /* @__PURE__ */ l("div", { className: "lx-shelf__head", children: [
     /* @__PURE__ */ l("div", { children: [
       /* @__PURE__ */ l("h2", { id: a, className: "lx-shelf__title", children: [
         /* @__PURE__ */ e("svg", { viewBox: "0 0 34 22", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: "M1 21 12 4l6 9 4-6 11 14z" }) }),
-        /* @__PURE__ */ e("a", { href: `/${n.slug}/index.html`, children: n.name })
+        /* @__PURE__ */ e("a", { href: `/${n.slug}/`, children: n.name })
       ] }),
       /* @__PURE__ */ e("p", { className: "lx-shelf__tag", children: t(`r.${n.slug}`) })
     ] }),
-    /* @__PURE__ */ l("a", { className: "lx-shelf__all", href: `/${n.slug}/index.html`, children: [
+    /* @__PURE__ */ l("a", { className: "lx-shelf__all", href: `/${n.slug}/`, children: [
       t("allSection"),
       /* @__PURE__ */ e("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: "M4 12h15m-6-6 6 6-6 6" }) })
     ] })
   ] });
 }
-function te({ post: n, lead: t }) {
-  const a = B(n.hero, t ? "large" : "small");
+function ne({ post: n, lead: t }) {
+  const a = $(n.hero, t ? "large" : "small");
   return /* @__PURE__ */ l("article", { className: `lx-card${t ? " lx-card--lead" : ""}`, children: [
-    /* @__PURE__ */ e("a", { className: "lx-card__art", href: "/" + n.url, tabIndex: -1, "aria-hidden": "true", children: a ? /* @__PURE__ */ e("img", { src: a, alt: "", loading: "lazy" }) : /* @__PURE__ */ e(I, { seed: n.slug, cols: t ? 60 : 30 }) }),
+    /* @__PURE__ */ e("a", { className: "lx-card__art", href: "/" + n.url, tabIndex: -1, "aria-hidden": "true", children: a ? /* @__PURE__ */ e("img", { src: a, alt: "", loading: "lazy" }) : /* @__PURE__ */ e(B, { seed: n.slug, cols: t ? 60 : 30 }) }),
     /* @__PURE__ */ l("div", { className: "lx-card__text", children: [
       n.dateLabel && /* @__PURE__ */ e("p", { className: "lx-card__meta", children: n.dateLabel }),
       /* @__PURE__ */ e("h3", { children: /* @__PURE__ */ e("a", { href: "/" + n.url, children: n.title }) }),
@@ -1862,17 +1866,17 @@ function te({ post: n, lead: t }) {
     ] })
   ] });
 }
-function Fe({ rubric: n, posts: t, t: a }) {
+function De({ rubric: n, posts: t, t: a }) {
   const [r, ...i] = t, o = `lx-shelf-${n.slug}`;
   return /* @__PURE__ */ l("section", { className: "lx-shelf", "data-rubric": n.slug, "aria-labelledby": o, children: [
-    /* @__PURE__ */ e(oe, { rubric: n, t: a, id: o }),
+    /* @__PURE__ */ e(le, { rubric: n, t: a, id: o }),
     /* @__PURE__ */ l("div", { className: `lx-shelf__grid${i.length ? "" : " lx-shelf__grid--solo"}`, children: [
-      /* @__PURE__ */ e(te, { post: r, lead: !0 }),
-      i.length > 0 && /* @__PURE__ */ e("div", { className: "lx-shelf__side", children: i.map((s) => /* @__PURE__ */ e(te, { post: s }, s.id)) })
+      /* @__PURE__ */ e(ne, { post: r, lead: !0 }),
+      i.length > 0 && /* @__PURE__ */ e("div", { className: "lx-shelf__side", children: i.map((s) => /* @__PURE__ */ e(ne, { post: s }, s.id)) })
     ] })
   ] });
 }
-function De(n) {
+function Re(n) {
   var a, r, i;
   const t = /* @__PURE__ */ new Map();
   for (const o of n) {
@@ -1888,34 +1892,34 @@ function De(n) {
   }
   return [...t.values()];
 }
-function Re(n) {
+function Oe(n) {
   const t = n.replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean);
   return (t.length > 1 ? t[0][0] + t[1][0] : (t[0] ?? "?").slice(0, 2)).toUpperCase();
 }
-function Oe({ rubric: n, projects: t, t: a }) {
+function We({ rubric: n, projects: t, t: a }) {
   const r = `lx-shelf-${n.slug}`;
   return /* @__PURE__ */ l("section", { className: "lx-projects", "data-rubric": n.slug, "aria-labelledby": r, children: [
-    /* @__PURE__ */ e("svg", { className: "lx-projects__edge lx-projects__edge--top", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: P(N("projects-top"), 1600, 90) }) }),
-    /* @__PURE__ */ e(I, { seed: "projects", width: 1600, height: 700, cols: 90, className: "lx-projects__art" }),
+    /* @__PURE__ */ e("svg", { className: "lx-projects__edge lx-projects__edge--top", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: I(N("projects-top"), 1600, 90) }) }),
+    /* @__PURE__ */ e(B, { seed: "projects", width: 1600, height: 700, cols: 90, className: "lx-projects__art" }),
     /* @__PURE__ */ l("div", { className: "lx-projects__inner", children: [
-      /* @__PURE__ */ e(oe, { rubric: n, t: a, id: r }),
+      /* @__PURE__ */ e(le, { rubric: n, t: a, id: r }),
       /* @__PURE__ */ e("ul", { className: "lx-projects__list", children: t.map((i) => /* @__PURE__ */ e("li", { children: /* @__PURE__ */ l("a", { href: "/" + i.post.url, children: [
-        /* @__PURE__ */ e("span", { className: "lx-projects__logo", children: i.logo ? /* @__PURE__ */ e("img", { src: i.logo, alt: "", loading: "lazy" }) : /* @__PURE__ */ e("span", { "aria-hidden": "true", children: Re(i.name) }) }),
+        /* @__PURE__ */ e("span", { className: "lx-projects__logo", children: i.logo ? /* @__PURE__ */ e("img", { src: i.logo, alt: "", loading: "lazy" }) : /* @__PURE__ */ e("span", { "aria-hidden": "true", children: Oe(i.name) }) }),
         /* @__PURE__ */ e("span", { className: "lx-projects__name", children: i.name }),
         i.tagline && /* @__PURE__ */ e("span", { className: "lx-projects__tag", children: i.tagline })
       ] }) }, i.name)) })
     ] }),
-    /* @__PURE__ */ e("svg", { className: "lx-projects__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: P(N("projects-bottom"), 1600, 90) }) })
+    /* @__PURE__ */ e("svg", { className: "lx-projects__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: I(N("projects-bottom"), 1600, 90) }) })
   ] });
 }
-function le(n, t) {
+function se(n, t) {
   for (const a of n) {
     if (a.href.split("#")[0].endsWith("/" + t)) return a;
-    const r = a.children && le(a.children, t);
+    const r = a.children && se(a.children, t);
     if (r) return r;
   }
 }
-function We({ item: n, t }) {
+function Ue({ item: n, t }) {
   const a = "lx-shelf-observatoire";
   return /* @__PURE__ */ l("section", { className: "lx-shelf lx-obs-home", "data-rubric": "news-tech-ia", "aria-labelledby": a, children: [
     /* @__PURE__ */ l("div", { className: "lx-shelf__head", children: [
@@ -1937,40 +1941,40 @@ function We({ item: n, t }) {
     ] })
   ] });
 }
-function Ue({ site: n, posts: t, staticPage: a, archivesLink: r, categories: i }) {
+function Ge({ site: n, posts: t, staticPage: a, archivesLink: r, categories: i }) {
   var p, x;
   const o = j(n);
   if (a)
     return /* @__PURE__ */ e("div", { className: "lx-prose lx-prose--page", dangerouslySetInnerHTML: { __html: a.bodyHtml } });
-  const [s, ...d] = t, c = O((p = s == null ? void 0 : s.category) == null ? void 0 : p.url);
-  return /* @__PURE__ */ l(D, { children: [
-    /* @__PURE__ */ e(Ce, { site: n }),
-    /* @__PURE__ */ e(re, { site: n, post: s, rubric: c, label: (x = s == null ? void 0 : s.category) == null ? void 0 : x.name, edgeSeed: "home" }),
+  const [s, ...d] = t, c = W((p = s == null ? void 0 : s.category) == null ? void 0 : p.url);
+  return /* @__PURE__ */ l(R, { children: [
+    /* @__PURE__ */ e(He, { site: n }),
+    /* @__PURE__ */ e(oe, { site: n, post: s, rubric: c, label: (x = s == null ? void 0 : s.category) == null ? void 0 : x.name, edgeSeed: "home" }),
     /* @__PURE__ */ l("div", { className: "lx-shelves", children: [
-      Pe.map((h) => {
+      Ie.map((h) => {
         var u;
         if (h === "observatoire") {
-          const m = le(n.resolvedMenus.header, Ie);
-          return m ? /* @__PURE__ */ e(We, { item: m, t: o }, h) : null;
+          const m = se(n.resolvedMenus.header, Be);
+          return m ? /* @__PURE__ */ e(Ue, { item: m, t: o }, h) : null;
         }
-        const f = H.find((m) => m.slug === h);
+        const f = P.find((m) => m.slug === h);
         if (!f) return null;
         const _ = ((u = i == null ? void 0 : i.find((m) => m.term.slug === h)) == null ? void 0 : u.posts) ?? t.filter((m) => {
           var w;
-          return O((w = m.category) == null ? void 0 : w.url) === h;
+          return W((w = m.category) == null ? void 0 : w.url) === h;
         }), S = _.filter((m) => m.id !== (s == null ? void 0 : s.id));
         if (h === "mes-projets") {
-          const m = De(_);
-          if (m.length) return /* @__PURE__ */ e(Oe, { rubric: f, projects: m, t: o }, h);
+          const m = Re(_);
+          if (m.length) return /* @__PURE__ */ e(We, { rubric: f, projects: m, t: o }, h);
         }
-        return S.length ? /* @__PURE__ */ e(Fe, { rubric: f, posts: S.slice(0, Be), t: o }, h) : null;
+        return S.length ? /* @__PURE__ */ e(De, { rubric: f, posts: S.slice(0, $e), t: o }, h) : null;
       }),
-      r && /* @__PURE__ */ e("p", { className: "lx-more lx-shelves__more", children: /* @__PURE__ */ e("a", { href: r.href, children: r.label }) })
+      r && /* @__PURE__ */ e("p", { className: "lx-more lx-shelves__more", children: /* @__PURE__ */ e("a", { href: L(r.href), children: r.label }) })
     ] }),
-    /* @__PURE__ */ e(Te, { site: n })
+    /* @__PURE__ */ e(Ce, { site: n })
   ] });
 }
-function Ge({ entries: n, label: t, countLabel: a }) {
+function Ye({ entries: n, label: t, countLabel: a }) {
   const r = n.filter((o) => o.level === 2).length || n.length;
   let i = 0;
   return /* @__PURE__ */ e("nav", { className: "lx-toc", "aria-labelledby": "lx-toc-title", "data-lx-toc": !0, children: /* @__PURE__ */ l("details", { className: "lx-toc__box", open: !0, children: [
@@ -1990,21 +1994,21 @@ function Ge({ entries: n, label: t, countLabel: a }) {
     ] }) }, o.id)) })
   ] }) });
 }
-const Ye = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", laquo: "«", raquo: "»" };
-function Je(n) {
-  return n.replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (t, a) => String.fromCodePoint(Number(a))).replace(/&#x([0-9a-f]+);/gi, (t, a) => String.fromCodePoint(parseInt(a, 16))).replace(/&([a-z]+);/gi, (t, a) => Ye[a.toLowerCase()] ?? t).replace(/[ \t\r\n]+/g, " ").trim();
-}
+const Je = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", laquo: "«", raquo: "»" };
 function Ve(n) {
-  return n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64).replace(/-+$/, "") || "section";
+  return n.replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (t, a) => String.fromCodePoint(Number(a))).replace(/&#x([0-9a-f]+);/gi, (t, a) => String.fromCodePoint(parseInt(a, 16))).replace(/&([a-z]+);/gi, (t, a) => Je[a.toLowerCase()] ?? t).replace(/[ \t\r\n]+/g, " ").trim();
 }
 function Xe(n) {
+  return n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64).replace(/-+$/, "") || "section";
+}
+function Ke(n) {
   const t = [], a = /* @__PURE__ */ new Set();
   return { html: n.replace(/<h([23])(\s[^>]*)?>([\s\S]*?)<\/h\1>/gi, (i, o, s, d) => {
     var h;
-    const c = Je(d);
+    const c = Ve(d);
     if (!c) return i;
     const p = (h = s == null ? void 0 : s.match(/\sid\s*=\s*"([^"]+)"/i)) == null ? void 0 : h[1];
-    let x = p ?? Ve(c);
+    let x = p ?? Xe(c);
     if (!p) {
       const f = x;
       for (let _ = 2; a.has(x); _++) x = `${f}-${_}`;
@@ -2012,21 +2016,21 @@ function Xe(n) {
     return a.add(x), t.push({ id: x, text: c, level: o === "2" ? 2 : 3 }), p ? i : `<h${o} id="${x}"${s ?? ""}>${d}</h${o}>`;
   }), entries: t };
 }
-function Ke({ site: n, post: t, bodyHtml: a, author: r, hero: i, primaryTerm: o, tags: s }) {
-  var g, z, L, q, $, A, T, k;
-  const d = j(n), c = B(i, "large"), p = t.type === "post", x = (g = H.find((C) => C.slug === (o == null ? void 0 : o.slug))) == null ? void 0 : g.slug, h = new Date(R(t));
+function Ze({ site: n, post: t, bodyHtml: a, author: r, hero: i, primaryTerm: o, tags: s }) {
+  var g, z, q, T, F, A, C, k;
+  const d = j(n), c = $(i, "large"), p = t.type === "post", x = (g = P.find((H) => H.slug === (o == null ? void 0 : o.slug))) == null ? void 0 : g.slug, h = new Date(O(t));
   let f = "";
   try {
     f = new Intl.DateTimeFormat(n.settings.language || "fr", { dateStyle: "long" }).format(h);
   } catch {
     f = h.toDateString();
   }
-  const _ = !!(p && c && ((z = t.fields) == null ? void 0 : z["header-photo"]) === !0), S = _ && typeof ((L = t.fields) == null ? void 0 : L["header-3d"]) == "string" ? t.fields["header-3d"].replace(/\/?$/, "/") : "", u = ((q = t.fields) == null ? void 0 : q.toc) === !0 ? Xe(a) : null, m = !!(u && u.entries.length >= 2), w = (($ = t.fields) == null ? void 0 : $.dashboard) === !0, v = ((A = t.fields) == null ? void 0 : A["scroll-story"]) === !0, y = typeof ((T = t.fields) == null ? void 0 : T["obs-updated"]) == "string" ? t.fields["obs-updated"] : "", E = t.contentMarkdown.trim().split(/\s+/).length, b = Math.max(1, Math.round(E / 220));
+  const _ = !!(p && c && ((z = t.fields) == null ? void 0 : z["header-photo"]) === !0), S = _ && typeof ((q = t.fields) == null ? void 0 : q["header-3d"]) == "string" ? t.fields["header-3d"].replace(/\/?$/, "/") : "", u = ((T = t.fields) == null ? void 0 : T.toc) === !0 ? Ke(a) : null, m = !!(u && u.entries.length >= 2), w = ((F = t.fields) == null ? void 0 : F.dashboard) === !0, v = ((A = t.fields) == null ? void 0 : A["scroll-story"]) === !0, y = typeof ((C = t.fields) == null ? void 0 : C["obs-updated"]) == "string" ? t.fields["obs-updated"] : "", E = t.contentMarkdown.trim().split(/\s+/).length, b = Math.max(1, Math.round(E / 220));
   return /* @__PURE__ */ l("article", { "data-rubric": w ? "news-tech-ia" : x, className: `lx-article${p ? "" : " lx-article--page"}${t.slug === "qui-suis-je" ? " lx-article--about" : ""}`, children: [
     /* @__PURE__ */ l("header", { className: `lx-band lx-band--article${_ ? " lx-band--photo" : ""}${S ? " lx-band--3d" : ""}${w ? " lx-band--obs" : ""}`, "data-shade": _ && ((k = t.fields) == null ? void 0 : k["photo-shade"]) === !0 ? "" : void 0, children: [
-      _ ? /* @__PURE__ */ e("div", { className: "lx-band__art lx-band__photo", "aria-hidden": "true", "data-3d-dir": S || void 0, "data-3d-runtime": S ? "/agent3d/agent3d-runtime/agent3d-photo.js" : void 0, children: /* @__PURE__ */ e("img", { src: c, alt: "" }) }) : /* @__PURE__ */ e(I, { seed: t.slug, width: 1600, height: 720, cols: 110, className: "lx-band__art" }),
+      _ ? /* @__PURE__ */ e("div", { className: "lx-band__art lx-band__photo", "aria-hidden": "true", "data-3d-dir": S || void 0, "data-3d-runtime": S ? "/agent3d/agent3d-runtime/agent3d-photo.js" : void 0, children: /* @__PURE__ */ e("img", { src: c, alt: "" }) }) : /* @__PURE__ */ e(B, { seed: t.slug, width: 1600, height: 720, cols: 110, className: "lx-band__art" }),
       /* @__PURE__ */ l("div", { className: "lx-band__inner", children: [
-        p && o && /* @__PURE__ */ e("a", { className: "lx-band__rubric", href: `/${ae(o)}`, children: o.name }),
+        p && o && /* @__PURE__ */ e("a", { className: "lx-band__rubric", href: L(`/${ie(o)}`), children: o.name }),
         w && /* @__PURE__ */ e("span", { className: "lx-band__rubric", children: "Observatoire" }),
         w && y && /* @__PURE__ */ l("div", { className: "lx-obs__updated", children: [
           /* @__PURE__ */ e("span", { className: "lx-obs__live" }),
@@ -2046,45 +2050,45 @@ function Ke({ site: n, post: t, bodyHtml: a, author: r, hero: i, primaryTerm: o,
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ e("svg", { className: "lx-band__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: P(N(t.slug), 1600, 90) }) })
+      /* @__PURE__ */ e("svg", { className: "lx-band__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: I(N(t.slug), 1600, 90) }) })
     ] }),
     c && !_ && !w && /* @__PURE__ */ l("figure", { className: "lx-figure", children: [
       /* @__PURE__ */ e("img", { src: c, alt: (i == null ? void 0 : i.alt) ?? "" }),
       (i == null ? void 0 : i.caption) && /* @__PURE__ */ e("figcaption", { children: i.caption })
     ] }),
     w ? /* @__PURE__ */ e("div", { className: "lx-dash", dangerouslySetInnerHTML: { __html: a } }) : m && u ? /* @__PURE__ */ l("div", { className: "lx-body lx-body--toc", children: [
-      /* @__PURE__ */ e(Ge, { entries: u.entries, label: d("toc"), countLabel: d("tocParts") }),
+      /* @__PURE__ */ e(Ye, { entries: u.entries, label: d("toc"), countLabel: d("tocParts") }),
       /* @__PURE__ */ e("div", { className: "lx-prose", "data-lx-prose": !0, "data-story": v ? "" : void 0, dangerouslySetInnerHTML: { __html: u.html } })
     ] }) : /* @__PURE__ */ e("div", { className: "lx-prose", "data-lx-prose": !0, "data-story": v ? "" : void 0, dangerouslySetInnerHTML: { __html: a } }),
-    p && s.length > 0 && /* @__PURE__ */ e("ul", { className: "lx-tags", "aria-label": d("tags"), children: s.map((C) => /* @__PURE__ */ e("li", { children: C.name }, C.id)) }),
-    p && /* @__PURE__ */ l(D, { children: [
-      /* @__PURE__ */ e(He, { site: n, post: t, author: r, hero: i, primaryTerm: o }),
+    p && s.length > 0 && /* @__PURE__ */ e("ul", { className: "lx-tags", "aria-label": d("tags"), children: s.map((H) => /* @__PURE__ */ e("li", { children: H.name }, H.id)) }),
+    p && /* @__PURE__ */ l(R, { children: [
+      /* @__PURE__ */ e(Pe, { site: n, post: t, author: r, hero: i, primaryTerm: o }),
       /* @__PURE__ */ l("section", { className: "lx-related", "data-lx-related": !0, "data-current": t.id, "data-term": t.primaryTermId, hidden: !0, children: [
         /* @__PURE__ */ e("h2", { children: d("continue") }),
         /* @__PURE__ */ e("div", { className: "lx-related__list" })
       ] }),
       /* @__PURE__ */ l("div", { className: "lx-climb", "data-lx-climb": !0, hidden: !0, "aria-hidden": "true", children: [
         /* @__PURE__ */ l("svg", { viewBox: "0 0 1600 60", preserveAspectRatio: "none", children: [
-          /* @__PURE__ */ e("path", { className: "lx-climb__base", d: ee(N(t.slug), 1600, 60) }),
-          /* @__PURE__ */ e("path", { className: "lx-climb__done", d: ee(N(t.slug), 1600, 60) })
+          /* @__PURE__ */ e("path", { className: "lx-climb__base", d: te(N(t.slug), 1600, 60) }),
+          /* @__PURE__ */ e("path", { className: "lx-climb__done", d: te(N(t.slug), 1600, 60) })
         ] }),
         /* @__PURE__ */ e("span", { className: "lx-climb__dot" })
       ] })
     ] })
   ] });
 }
-function se({ posts: n, site: t, lead: a = !0 }) {
+function de({ posts: n, site: t, lead: a = !0 }) {
   const r = j(t);
   return n.length === 0 ? /* @__PURE__ */ e("p", { className: "lx-empty", children: r("empty") }) : /* @__PURE__ */ e("div", { className: "lx-trail", "data-lx-trail": !0, children: n.map((i, o) => {
     var p;
-    const s = O((p = i.category) == null ? void 0 : p.url), d = a && o === 0, c = B(i.hero, d ? "large" : "medium");
+    const s = W((p = i.category) == null ? void 0 : p.url), d = a && o === 0, c = $(i.hero, d ? "large" : "medium");
     return /* @__PURE__ */ l("article", { className: `lx-way${d ? " lx-way--first" : ""}`, "data-rubric": s, children: [
       /* @__PURE__ */ e("span", { className: "lx-way__pin", "aria-hidden": "true" }),
-      /* @__PURE__ */ e("a", { className: "lx-way__art", href: "/" + i.url, tabIndex: -1, "aria-hidden": "true", children: c ? /* @__PURE__ */ e("img", { src: c, alt: "", loading: "lazy" }) : /* @__PURE__ */ e(I, { seed: i.slug, cols: d ? 64 : 44 }) }),
+      /* @__PURE__ */ e("a", { className: "lx-way__art", href: "/" + i.url, tabIndex: -1, "aria-hidden": "true", children: c ? /* @__PURE__ */ e("img", { src: c, alt: "", loading: "lazy" }) : /* @__PURE__ */ e(B, { seed: i.slug, cols: d ? 64 : 44 }) }),
       /* @__PURE__ */ l("div", { className: "lx-way__text", children: [
         /* @__PURE__ */ l("p", { className: "lx-way__meta", children: [
           i.dateLabel && /* @__PURE__ */ e("span", { children: i.dateLabel }),
-          i.category && /* @__PURE__ */ e("a", { href: i.category.url, children: i.category.name })
+          i.category && /* @__PURE__ */ e("a", { href: L(i.category.url), children: i.category.name })
         ] }),
         /* @__PURE__ */ e("h3", { children: /* @__PURE__ */ e("a", { href: "/" + i.url, children: i.title }) }),
         i.excerpt && /* @__PURE__ */ e("p", { className: "lx-way__excerpt", children: i.excerpt })
@@ -2092,11 +2096,11 @@ function se({ posts: n, site: t, lead: a = !0 }) {
     ] }, i.id);
   }) });
 }
-function Ze({ site: n, term: t, posts: a, archivesLink: r }) {
+function Qe({ site: n, term: t, posts: a, archivesLink: r }) {
   var c;
-  const i = j(n), o = (c = H.find((p) => p.slug === t.slug)) == null ? void 0 : c.slug, [s, ...d] = a;
-  return /* @__PURE__ */ l(D, { children: [
-    /* @__PURE__ */ e(re, { site: n, post: s, rubric: o, label: t.name, edgeSeed: t.slug }),
+  const i = j(n), o = (c = P.find((p) => p.slug === t.slug)) == null ? void 0 : c.slug, [s, ...d] = a;
+  return /* @__PURE__ */ l(R, { children: [
+    /* @__PURE__ */ e(oe, { site: n, post: s, rubric: o, label: t.name, edgeSeed: t.slug }),
     d.length > 0 && /* @__PURE__ */ l("section", { className: "lx-section lx-section--flush", "data-rubric": o, children: [
       /* @__PURE__ */ l("h2", { className: "lx-section__title lx-section__title--small", children: [
         i("earlier"),
@@ -2107,47 +2111,47 @@ function Ze({ site: n, term: t, posts: a, archivesLink: r }) {
           i(d.length > 1 ? "articles" : "article")
         ] })
       ] }),
-      /* @__PURE__ */ e(se, { posts: d, site: n, lead: !1 }),
-      r && /* @__PURE__ */ e("p", { className: "lx-more", children: /* @__PURE__ */ e("a", { href: r.href, children: r.label }) })
+      /* @__PURE__ */ e(de, { posts: d, site: n, lead: !1 }),
+      r && /* @__PURE__ */ e("p", { className: "lx-more", children: /* @__PURE__ */ e("a", { href: L(r.href), children: r.label }) })
     ] })
   ] });
 }
-function Qe({ site: n, author: t, posts: a }) {
-  const r = B(t.avatar, "small");
-  return /* @__PURE__ */ l(D, { children: [
+function et({ site: n, author: t, posts: a }) {
+  const r = $(t.avatar, "small");
+  return /* @__PURE__ */ l(R, { children: [
     /* @__PURE__ */ l("header", { className: "lx-band lx-band--author", children: [
-      /* @__PURE__ */ e(I, { seed: t.displayName, width: 1600, height: 620, cols: 110, className: "lx-band__art" }),
+      /* @__PURE__ */ e(B, { seed: t.displayName, width: 1600, height: 620, cols: 110, className: "lx-band__art" }),
       /* @__PURE__ */ l("div", { className: "lx-band__inner", children: [
         r && /* @__PURE__ */ e("img", { className: "lx-avatar", src: r, alt: "", width: 120, height: 120 }),
         /* @__PURE__ */ e("h1", { children: t.displayName }),
         t.title && /* @__PURE__ */ e("p", { className: "lx-band__lead", children: t.title }),
         t.bio && /* @__PURE__ */ e("p", { className: "lx-band__bio", children: t.bio }),
-        t.socials && t.socials.length > 0 && /* @__PURE__ */ e("ul", { className: "lx-socials", children: t.socials.map((i) => /* @__PURE__ */ e("li", { children: /* @__PURE__ */ e("a", { href: i.url, rel: "me noopener", "aria-label": ge(i.network), children: /* @__PURE__ */ e(me, { network: i.network }) }) }, i.network)) })
+        t.socials && t.socials.length > 0 && /* @__PURE__ */ e("ul", { className: "lx-socials", children: t.socials.map((i) => /* @__PURE__ */ e("li", { children: /* @__PURE__ */ e("a", { href: i.url, rel: "me noopener", "aria-label": ue(i.network), children: /* @__PURE__ */ e(ge, { network: i.network }) }) }, i.network)) })
       ] }),
-      /* @__PURE__ */ e("svg", { className: "lx-band__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: P(N(t.id), 1600, 90) }) })
+      /* @__PURE__ */ e("svg", { className: "lx-band__edge", viewBox: "0 0 1600 90", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ e("path", { d: I(N(t.id), 1600, 90) }) })
     ] }),
-    /* @__PURE__ */ e("section", { className: "lx-section lx-section--flush", children: /* @__PURE__ */ e(se, { posts: a, site: n }) })
+    /* @__PURE__ */ e("section", { className: "lx-section lx-section--flush", children: /* @__PURE__ */ e(de, { posts: a, site: n }) })
   ] });
 }
-function et({ site: n, message: t }) {
+function tt({ site: n, message: t }) {
   const a = j(n);
   return /* @__PURE__ */ l("section", { className: "lx-lost", children: [
-    /* @__PURE__ */ e(I, { seed: "hors-sentier", width: 1600, height: 900, cols: 120, className: "lx-lost__art" }),
+    /* @__PURE__ */ e(B, { seed: "hors-sentier", width: 1600, height: 900, cols: 120, className: "lx-lost__art" }),
     /* @__PURE__ */ l("div", { className: "lx-lost__copy", children: [
       /* @__PURE__ */ e("p", { className: "lx-lost__code", children: "404" }),
       /* @__PURE__ */ e("h1", { children: a("notFoundTitle") }),
       /* @__PURE__ */ e("p", { children: t ?? a("notFoundText") }),
-      /* @__PURE__ */ e("a", { className: "lx-button", href: n.homePath ?? "/index.html", children: a("backHome") })
+      /* @__PURE__ */ e("a", { className: "lx-button", href: L(n.homePath ?? "/index.html"), children: a("backHome") })
     ] })
   ] });
 }
-function tt({ config: n, save: t }) {
-  const { t: a } = be("theme-leaux-altitude"), [r, i] = Z(Q(n)), [o, s] = Z(!1);
-  fe(() => i(Q(n)), [n]);
+function nt({ config: n, save: t }) {
+  const { t: a } = ve("theme-leaux-altitude"), [r, i] = Q(ee(n)), [o, s] = Q(!1);
+  be(() => i(ee(n)), [n]);
   async function d(c) {
     c.preventDefault(), s(!0);
     try {
-      await t({ ...n, hero: r }), ue.success(a("settings.saved"));
+      await t({ ...n, hero: r }), fe.success(a("settings.saved"));
     } finally {
       s(!1);
     }
@@ -2161,7 +2165,7 @@ function tt({ config: n, save: t }) {
     /* @__PURE__ */ e("button", { type: "submit", className: "btn btn-primary", disabled: o, children: /* @__PURE__ */ e("span", { children: a("settings.save") }) })
   ] });
 }
-const nt = {
+const at = {
   en: {
     public: {
       menu: "Menu",
@@ -2230,19 +2234,19 @@ const nt = {
     },
     settings: { navLabel: "Leaux Altitude", title: "Réglages Leaux Altitude", firstLine: "Titre, première ligne", secondLine: "Titre, deuxième ligne", tagline: "Accroche", save: "Enregistrer", saved: "Enregistré. Lancez Régénérer → Accueil pour publier." }
   }
-}, lt = {
+}, st = {
   id: "leaux-altitude",
   name: "Leaux Altitude",
-  version: "1.8.10",
+  version: "1.8.11",
   description: "Dedicated theme for leaux.ovh: generative topographic art, one trail per section.",
-  readme: we,
+  readme: ye,
   scssEntry: "theme.css",
-  cssText: ve,
+  cssText: _e,
   // Uploaded as theme-assets/leaux-altitude-menu.js; fills the menus from
   // data/menu.json so menu edits don't require regenerating every page.
-  jsText: _e,
+  jsText: we,
   // The home gets the newest posts of every category (props.categories).
-  homeCategoryPosts: $e,
+  homeCategoryPosts: Fe,
   // Image variants generated for every upload while this theme is active.
   imageFormats: {
     inputFormats: [".jpg", ".jpeg", ".png", ".webp", ".gif"],
@@ -2258,18 +2262,18 @@ const nt = {
     }
   },
   templates: {
-    base: Le,
-    home: Ue,
-    single: Ke,
-    category: Ze,
-    author: Qe,
-    notFound: et
+    base: qe,
+    home: Ge,
+    single: Ze,
+    category: Qe,
+    author: et,
+    notFound: tt
   },
   // /theme-settings page: hero texts.
-  settings: { navLabelKey: "settings.navLabel", defaultConfig: ie, component: tt, schema: ke },
+  settings: { navLabelKey: "settings.navLabel", defaultConfig: re, component: nt, schema: Ne },
   // Translations, namespace "theme-leaux-altitude" (admin UI + public labels).
-  i18n: nt
+  i18n: at
 };
 export {
-  lt as default
+  st as default
 };
