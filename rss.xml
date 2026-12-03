@@ -6,8 +6,17 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Thu, 03 Dec 2026 20:33:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 20:34:56 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Anthropic remplace ses dépendances : ce que dit vraiment l&apos;essai</title>
+      <link>https://leaux.ovh/news-tech-ia/anthropic-remplace-dependances-tierces-logiciels-internes.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/anthropic-remplace-dependances-tierces-logiciels-internes.html</guid>
+      <category>News tech IA</category>
+      <description><![CDATA[Une phrase d'un essai de Dario Amodei a fait reculer des éditeurs de logiciels. Ce qu'elle dit vraiment, et le vrai débat qu'elle rouvre : construire ou acheter.]]></description>
+      <pubDate>Thu, 03 Dec 2026 20:34:33 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/anthropic-ia-7fabd2/large.webp" length="30478" type="image/webp"/>
+    </item>
     <item>
       <title>Bitcoin au plus bas : ce que dit vraiment l&apos;alerte de la NSA</title>
       <link>https://leaux.ovh/news-tech-ia/bitcoin-plus-bas-alerte-nsa-ia-cryptographie.html</link>
@@ -178,15 +187,6 @@
       <description><![CDATA[Des salariés remplacés par l'IA sont rappelés. Mais face aux 193 226 postes supprimés depuis 2023, le retour reste marginal et profite surtout à l'expérience.]]></description>
       <pubDate>Thu, 12 Nov 2026 15:01:12 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/ai-rebounding-humains-robots-bureau-459651/large.webp" length="203446" type="image/webp"/>
-    </item>
-    <item>
-      <title>Une entreprise peut-elle tourner sans méthodes ?</title>
-      <link>https://leaux.ovh/edito/une-entreprise-peut-elle-tourner-sans-methodes.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/edito/une-entreprise-peut-elle-tourner-sans-methodes.html</guid>
-      <category>Édito</category>
-      <description><![CDATA[Scrum, Lean ou backlog en flux tendu ? Après 30 ans et presque 12 entreprises, je m'interroge sur la place des méthodes, chiffres à l'appui.]]></description>
-      <pubDate>Wed, 11 Nov 2026 17:51:43 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/methodes-agilite-vs-chaos-backlog-4d5cb4/large.webp" length="287178" type="image/webp"/>
     </item>
   </channel>
 </rss>
