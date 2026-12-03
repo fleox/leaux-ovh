@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 01 Dec 2026 10:28:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 09:39:57 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CMS agentique : les fonctionnalités indispensables, et comment les vérifier</title>
+      <link>https://leaux.ovh/transition-ia/cms-agentique-fonctionnalites-indispensables.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/transition-ia/cms-agentique-fonctionnalites-indispensables.html</guid>
+      <category>Transition IA</category>
+      <description><![CDATA[Être pilotable, vérifier avant de publier, garder le contrôle, produire un site lisible : les fonctionnalités indispensables d'un CMS agentique, et les questions à poser.]]></description>
+      <pubDate>Thu, 03 Dec 2026 09:39:33 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/cms-agentique-robot-555746/large.webp" length="75366" type="image/webp"/>
+    </item>
     <item>
       <title>IA au travail : ce que dit le droit français, question par question</title>
       <link>https://leaux.ovh/transition-ia/ia-au-travail-droit-francais-questions.html</link>
       <guid isPermaLink="true">https://leaux.ovh/transition-ia/ia-au-travail-droit-francais-questions.html</guid>
       <category>Transition IA</category>
       <description><![CDATA[Lire les prompts, imposer l'IA, consulter le CSE, responsabilité du code généré : ce que dit le droit français sur l'IA au travail, et ce qui va changer.]]></description>
-      <pubDate>Tue, 01 Dec 2026 10:27:36 GMT</pubDate>
+      <pubDate>Tue, 01 Dec 2026 10:27:56 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/ia-droit-travail-c233e6/large.webp" length="86716" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[En 2026, le nombre de vulnérabilités publiées a presque doublé. L'IA accélère autant la découverte des failles que la production de code, et ce sont les équipes techniques qui absorbent le choc.]]></description>
       <pubDate>Sun, 08 Nov 2026 18:27:44 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/failles-iceberg-2996f1/large.webp" length="253356" type="image/webp"/>
-    </item>
-    <item>
-      <title>Vibe Coding : le danger de construire ce que l&apos;on ne comprend plus</title>
-      <link>https://leaux.ovh/edito/vibe-coding-le-danger-de-construire-ce-que-l-on-ne-comprend-plus.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/edito/vibe-coding-le-danger-de-construire-ce-que-l-on-ne-comprend-plus.html</guid>
-      <category>Édito</category>
-      <description><![CDATA[L'IA démocratise le développement logiciel et permet aujourd'hui à presque tout le monde de construire des applications. C'est une formidable opportunité. Mais entre produire un outil qui fonctionne et concevoir un produit solide, maintenable et évolutif, il y a un monde. Et je commence à voir les conséquences de cette confusion sur le terrain.]]></description>
-      <pubDate>Sat, 07 Nov 2026 18:32:57 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/vibe-coding-super-dev-ef5c53/large.webp" length="291316" type="image/webp"/>
     </item>
   </channel>
 </rss>
