@@ -6,8 +6,17 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Thu, 03 Dec 2026 09:42:04 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 19:36:08 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Bitcoin au plus bas : ce que dit vraiment l&apos;alerte de la NSA</title>
+      <link>https://leaux.ovh/news-tech-ia/bitcoin-plus-bas-alerte-nsa-ia-cryptographie.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/bitcoin-plus-bas-alerte-nsa-ia-cryptographie.html</guid>
+      <category>News tech IA</category>
+      <description><![CDATA[La NSA alerte sur des découvertes d'IA qui touchent la cryptographie, et le bitcoin chute à son plus bas depuis 2024. Ce que disent les textes, et ce qu'ils taisent.]]></description>
+      <pubDate>Thu, 03 Dec 2026 19:35:42 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/bitcoin-nsa-b82c4b/large.webp" length="89984" type="image/webp"/>
+    </item>
     <item>
       <title>CMS agentique : les fonctionnalités indispensables, et comment les vérifier</title>
       <link>https://leaux.ovh/transition-ia/cms-agentique-fonctionnalites-indispensables.html</link>
@@ -178,15 +187,6 @@
       <description><![CDATA[Scrum, Lean ou backlog en flux tendu ? Après 30 ans et presque 12 entreprises, je m'interroge sur la place des méthodes, chiffres à l'appui.]]></description>
       <pubDate>Wed, 11 Nov 2026 17:51:43 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/methodes-agilite-vs-chaos-backlog-4d5cb4/large.webp" length="287178" type="image/webp"/>
-    </item>
-    <item>
-      <title>L&apos;IA accélère tout. Même la dette de sécurité.</title>
-      <link>https://leaux.ovh/edito/l-ia-accelere-le-developpement-qui-va-absorber-l-explosion-des-vulnerabilites.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/edito/l-ia-accelere-le-developpement-qui-va-absorber-l-explosion-des-vulnerabilites.html</guid>
-      <category>Édito</category>
-      <description><![CDATA[En 2026, le nombre de vulnérabilités publiées a presque doublé. L'IA accélère autant la découverte des failles que la production de code, et ce sont les équipes techniques qui absorbent le choc.]]></description>
-      <pubDate>Sun, 08 Nov 2026 18:27:44 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/failles-iceberg-2996f1/large.webp" length="253356" type="image/webp"/>
     </item>
   </channel>
 </rss>
