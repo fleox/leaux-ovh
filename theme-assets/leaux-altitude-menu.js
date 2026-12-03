@@ -10,7 +10,8 @@
     if (!url || BASE === "/" || /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url) || url.indexOf(BASE) === 0) return url;
     return BASE + url.replace(/^\//, "");
   }
-  var here = location.pathname.replace(/\/$/, "/index.html");
+  function pretty(url) { return url && url.replace(/(^|\/)index\.html(?=$|[?#])/, "$1"); }
+  var here = pretty(location.pathname);
   var lang = document.documentElement.lang;
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var data = function (path) {
@@ -26,9 +27,9 @@
     items.forEach(function (item) {
       var li = document.createElement("li");
       var a = document.createElement("a");
-      a.href = withBase(item.href);
+      a.href = withBase(pretty(item.href));
       a.textContent = (item.labels && item.labels[lang]) || item.label;
-      if (a.pathname === here && !a.hash) a.setAttribute("aria-current", "page");
+      if (pretty(a.pathname) === here && !a.hash) a.setAttribute("aria-current", "page");
       li.appendChild(a);
       if (item.children && item.children.length) li.appendChild(render(item.children));
       ul.appendChild(li);
