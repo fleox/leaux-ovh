@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Fri, 04 Dec 2026 18:00:32 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 15:47:04 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Les process ne meurent jamais en bas</title>
+      <link>https://leaux.ovh/edito/les-process-ne-meurent-jamais-en-bas.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/edito/les-process-ne-meurent-jamais-en-bas.html</guid>
+      <category>Édito</category>
+      <description><![CDATA[Une entreprise peut fonctionner sans process. Elle ne fonctionne simplement pas bien. Ce que le Lean dit de la pyramide qui fait tenir, ou tomber, les méthodes des équipes.]]></description>
+      <pubDate>Sun, 06 Dec 2026 15:45:25 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/process-jete-a-la-corbeille-2f6775/large.webp" length="76444" type="image/webp"/>
+    </item>
     <item>
       <title>Revue IA de la semaine : l&apos;IA inquiète la cryptographie</title>
       <link>https://leaux.ovh/news-tech-ia/revue-ia-semaine-49-2026.html</link>
       <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-semaine-49-2026.html</guid>
       <category>News tech IA</category>
       <description><![CDATA[Alerte sur la cryptographie, Amazon Ergo, l'AI Act qui s'applique, l'IA 2e motif de licenciement aux États-Unis : l'IA du 27 novembre au 4 décembre.]]></description>
-      <pubDate>Fri, 04 Dec 2026 18:00:07 GMT</pubDate>
+      <pubDate>Fri, 04 Dec 2026 18:00:29 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/revue-49-f2e0eb/large.webp" length="91030" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[Le token n'a jamais été aussi bon marché, la facture jamais aussi lourde : qui paie la différence, et pourquoi les premières hausses de prix arrivent déjà.]]></description>
       <pubDate>Sat, 14 Nov 2026 16:07:32 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/data-center-couloir-3a3a6f/large.webp" length="383820" type="image/webp"/>
-    </item>
-    <item>
-      <title>Revue IA de la semaine : Nvidia sans Jensen Huang</title>
-      <link>https://leaux.ovh/news-tech-ia/revue-ia-semaine-46-2026.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-semaine-46-2026.html</guid>
-      <category>News tech IA</category>
-      <description><![CDATA[Jensen Huang quitte Nvidia, Anthropic lance son entrée en Bourse, Claude Fable 5.2 et Gemini 4 : l'essentiel de l'IA du 6 au 13 novembre 2026.]]></description>
-      <pubDate>Fri, 13 Nov 2026 12:24:22 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/revue-ia-s46-jensen-huang-crayon-fond-sombre-2ffe11/large.webp" length="366284" type="image/webp"/>
     </item>
   </channel>
 </rss>
