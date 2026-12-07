@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Sun, 06 Dec 2026 15:47:04 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 16:06:04 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Immortelles : les plus grandes parties d&apos;échecs racontées coup par coup</title>
+      <link>https://leaux.ovh/mes-projets/immortelles-les-plus-grandes-parties-d-echecs-racontees-coup-par-coup.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/mes-projets/immortelles-les-plus-grandes-parties-d-echecs-racontees-coup-par-coup.html</guid>
+      <category>Mes projets</category>
+      <description><![CDATA[Les plus grandes parties d'échecs de l'histoire, expliquées coup par coup : mon application Immortelles est sortie sur iPhone et iPad.]]></description>
+      <pubDate>Mon, 07 Dec 2026 15:51:16 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/immortelles-hero-f8f97c/large.webp" length="74556" type="image/webp"/>
+    </item>
     <item>
       <title>Les process ne meurent jamais en bas</title>
       <link>https://leaux.ovh/edito/les-process-ne-meurent-jamais-en-bas.html</link>
       <guid isPermaLink="true">https://leaux.ovh/edito/les-process-ne-meurent-jamais-en-bas.html</guid>
       <category>Édito</category>
       <description><![CDATA[Une entreprise peut fonctionner sans process. Elle ne fonctionne simplement pas bien. Ce que le Lean dit de la pyramide qui fait tenir, ou tomber, les méthodes des équipes.]]></description>
-      <pubDate>Sun, 06 Dec 2026 15:45:25 GMT</pubDate>
+      <pubDate>Sun, 06 Dec 2026 15:47:01 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/process-jete-a-la-corbeille-2f6775/large.webp" length="76444" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[Les agents écrivent déjà l'essentiel du code et les juniors ne sont plus recrutés. Le développeur tel qu'on le connaissait s'éteint : qui s'adaptera, et à quels métiers ?]]></description>
       <pubDate>Sun, 15 Nov 2026 11:18:29 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/extinction-asteroide-metiers-ia-598d62/large.webp" length="191808" type="image/webp"/>
-    </item>
-    <item>
-      <title>Le vrai prix des tokens : ce que l&apos;on ne paie pas encore</title>
-      <link>https://leaux.ovh/news-tech-ia/le-vrai-prix-des-tokens-ce-que-l-on-ne-paie-pas-encore.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/le-vrai-prix-des-tokens-ce-que-l-on-ne-paie-pas-encore.html</guid>
-      <category>News tech IA</category>
-      <description><![CDATA[Le token n'a jamais été aussi bon marché, la facture jamais aussi lourde : qui paie la différence, et pourquoi les premières hausses de prix arrivent déjà.]]></description>
-      <pubDate>Sat, 14 Nov 2026 16:07:32 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/data-center-couloir-3a3a6f/large.webp" length="383820" type="image/webp"/>
     </item>
   </channel>
 </rss>
