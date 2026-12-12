@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Fri, 11 Dec 2026 18:12:02 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 17:39:42 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Le cerveau est un muscle, l&apos;IA le met au repos</title>
+      <link>https://leaux.ovh/transition-ia/le-cerveau-est-un-muscle-l-ia-le-met-au-repos.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/transition-ia/le-cerveau-est-un-muscle-l-ia-le-met-au-repos.html</guid>
+      <category>Transition IA</category>
+      <description><![CDATA[Confier à l'IA même les tâches simples, sans plus réfléchir, met le cerveau au repos. Ce que disent les études, et comment garder la main.]]></description>
+      <pubDate>Sat, 12 Dec 2026 17:39:18 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/cerveau-reseau-neuronal-dbb020/large.webp" length="127214" type="image/webp"/>
+    </item>
     <item>
       <title>Revue IA de la semaine : la Bourse doute du financement de l&apos;IA</title>
       <link>https://leaux.ovh/news-tech-ia/revue-ia-semaine-50-2026.html</link>
       <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-semaine-50-2026.html</guid>
       <category>News tech IA</category>
       <description><![CDATA[Les marchés doutent du financement de l'IA, Anthropic révise ses risques, Microsoft veut un frein légal : l'IA du 4 au 11 décembre.]]></description>
-      <pubDate>Fri, 11 Dec 2026 18:11:41 GMT</pubDate>
+      <pubDate>Fri, 11 Dec 2026 18:11:59 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/revue-50-marche-ia-chute-1ed5d0/large.webp" length="66158" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[Des dépôts GitHub piégés détournent Claude Code et les autres agents avec de simples fichiers de consignes. J'ai audité mon propre poste : voici ce qu'un attaquant y trouverait.]]></description>
       <pubDate>Fri, 20 Nov 2026 11:01:18 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/fichier-texte-agent-ia-badf67/large.webp" length="83162" type="image/webp"/>
-    </item>
-    <item>
-      <title>No AI Slop : l&apos;IA fait payer l&apos;addition au dernier maillon</title>
-      <link>https://leaux.ovh/edito/no-ai-slop-l-ia-fait-payer-l-addition-au-dernier-maillon.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/edito/no-ai-slop-l-ia-fait-payer-l-addition-au-dernier-maillon.html</guid>
-      <category>Édito</category>
-      <description><![CDATA[Un manifeste signé par plus de 1 000 développeurs dénonce le « slop ». Pour un CTO adepte du Lean, c'est un gaspillage déplacé vers le dernier maillon de la chaîne, souvent la tech.]]></description>
-      <pubDate>Thu, 19 Nov 2026 22:27:23 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/no-ai-slop-manifestation-7307b1/large.webp" length="224820" type="image/webp"/>
     </item>
   </channel>
 </rss>
