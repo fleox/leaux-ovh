@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Sat, 12 Dec 2026 17:39:42 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:17:09 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Décryptage : ce que dit vraiment l&apos;étude d&apos;Anthropic</title>
+      <link>https://leaux.ovh/news-tech-ia/decryptage-ce-que-dit-vraiment-l-etude-d-anthropic.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/decryptage-ce-que-dit-vraiment-l-etude-d-anthropic.html</guid>
+      <category>News tech IA</category>
+      <description><![CDATA[Une IA plus forte que les meilleurs experts dès 2028 ? Ce que dit vraiment l'étude d'Anthropic, ses limites, et ce que ça change pour une entreprise.]]></description>
+      <pubDate>Tue, 15 Dec 2026 09:16:19 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/decryptage-anthropic-profil-ia-abb778/large.webp" length="44944" type="image/webp"/>
+    </item>
     <item>
       <title>Le cerveau est un muscle, l&apos;IA le met au repos</title>
       <link>https://leaux.ovh/transition-ia/le-cerveau-est-un-muscle-l-ia-le-met-au-repos.html</link>
       <guid isPermaLink="true">https://leaux.ovh/transition-ia/le-cerveau-est-un-muscle-l-ia-le-met-au-repos.html</guid>
       <category>Transition IA</category>
       <description><![CDATA[Confier à l'IA même les tâches simples, sans plus réfléchir, met le cerveau au repos. Ce que disent les études, et comment garder la main.]]></description>
-      <pubDate>Sat, 12 Dec 2026 17:39:18 GMT</pubDate>
+      <pubDate>Sat, 12 Dec 2026 17:39:39 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/cerveau-reseau-neuronal-dbb020/large.webp" length="127214" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[Anthropic réussit la plus grosse introduction en Bourse de l'histoire, GPT-6.2 et Gemini 4 Neon arrivent, les agents attaquent : l'IA du 13 au 20 novembre.]]></description>
       <pubDate>Sat, 21 Nov 2026 12:35:22 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/revue-ia-semaine-47-anthropic-nasdaq-cebfdd/large.webp" length="415114" type="image/webp"/>
-    </item>
-    <item>
-      <title>CLAUDE.md, AGENTS.md : quand un fichier texte devient un exécutable</title>
-      <link>https://leaux.ovh/transition-ia/claude-md-agents-md-quand-un-fichier-texte-devient-un-executable.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/transition-ia/claude-md-agents-md-quand-un-fichier-texte-devient-un-executable.html</guid>
-      <category>Transition IA</category>
-      <description><![CDATA[Des dépôts GitHub piégés détournent Claude Code et les autres agents avec de simples fichiers de consignes. J'ai audité mon propre poste : voici ce qu'un attaquant y trouverait.]]></description>
-      <pubDate>Fri, 20 Nov 2026 11:01:18 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/fichier-texte-agent-ia-badf67/large.webp" length="83162" type="image/webp"/>
     </item>
   </channel>
 </rss>
