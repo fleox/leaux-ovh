@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Fri, 18 Dec 2026 19:32:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 20:01:24 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>« Fait sans IA » devient un argument de marque</title>
+      <link>https://leaux.ovh/edito/fait-sans-ia-devient-un-argument-de-marque.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/edito/fait-sans-ia-devient-un-argument-de-marque.html</guid>
+      <category>Édito</category>
+      <description><![CDATA[Neuf mois de travail, sans IA générative : le succès du loup d'Intermarché montre que le « fait par des humains » devient un vrai argument de vente.]]></description>
+      <pubDate>Fri, 18 Dec 2026 20:00:08 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/loup-intermarche-mal-aime-2-24ea99/large.webp" length="35326" type="image/webp"/>
+    </item>
     <item>
       <title>Revue IA de la semaine : qui fixera les règles de l&apos;IA ?</title>
       <link>https://leaux.ovh/news-tech-ia/revue-ia-semaine-51-2026.html</link>
       <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-semaine-51-2026.html</guid>
       <category>News tech IA</category>
       <description><![CDATA[Trump rejette un cadre mondial, quatre États attaquent les labos, Bruxelles protège les salariés, GPT-6.3 et Mistral 5 : l'IA du 11 au 18 décembre.]]></description>
-      <pubDate>Fri, 18 Dec 2026 19:32:09 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 19:32:26 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/revue-51-regles-ia-ec377f/large.webp" length="206210" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[Bannières animées, héros de page, produits, paysages et mini-jeux en 3D : Agent3D est le studio 3D que votre agent IA sait piloter, sans serveur ni compte.]]></description>
       <pubDate>Mon, 23 Nov 2026 07:58:14 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/agent3d-header-191c38/large.webp" length="75104" type="image/webp"/>
-    </item>
-    <item>
-      <title>La loi du goulot : pourquoi l&apos;IA écrit plus de code sans livrer plus</title>
-      <link>https://leaux.ovh/transition-ia/la-loi-du-goulot-pourquoi-l-ia-ecrit-plus-de-code-sans-livrer-plus.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/transition-ia/la-loi-du-goulot-pourquoi-l-ia-ecrit-plus-de-code-sans-livrer-plus.html</guid>
-      <category>Transition IA</category>
-      <description><![CDATA[Avec les agents, les entreprises produisent 44 % de code en plus mais terminent à peine 14 % de tâches en plus. Le goulot : la relecture.]]></description>
-      <pubDate>Sat, 21 Nov 2026 18:04:02 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/goulot-entrepot-colis-54f90d/large.webp" length="237492" type="image/webp"/>
     </item>
   </channel>
 </rss>
