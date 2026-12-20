@@ -6,8 +6,17 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Sun, 20 Dec 2026 18:06:42 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 19:03:44 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Nello, ma première app de jeu : retour d&apos;expérience</title>
+      <link>https://leaux.ovh/mes-projets/nello-ma-premiere-app-de-jeu-retour-d-experience.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/mes-projets/nello-ma-premiere-app-de-jeu-retour-d-experience.html</guid>
+      <category>Mes projets</category>
+      <description><![CDATA[58 jeux pour entraîner sa tête, un petit neurone qui grandit, et bien plus de travail que prévu : ce que m'a appris la création de Nello, mon premier jeu mobile.]]></description>
+      <pubDate>Sun, 20 Dec 2026 18:54:55 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/nello-illustration-902c7d/large.webp" length="57340" type="image/webp"/>
+    </item>
     <item>
       <title>« Fait sans IA » devient un argument de marque</title>
       <link>https://leaux.ovh/edito/fait-sans-ia-devient-un-argument-de-marque.html</link>
@@ -178,15 +187,6 @@
       <description><![CDATA[Retouche, détourage, looks et visuels pour les réseaux sociaux : AgentPhoto est le studio photo que votre agent IA sait piloter, avec une IA 100 % locale.]]></description>
       <pubDate>Tue, 24 Nov 2026 10:34:04 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/agentphoto-header-6b04fa/large.webp" length="99666" type="image/webp"/>
-    </item>
-    <item>
-      <title>Agent3D, le studio 3D que mon agent sait piloter</title>
-      <link>https://leaux.ovh/mes-projets/agent3d-le-studio-3d-que-mon-agent-sait-piloter.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/mes-projets/agent3d-le-studio-3d-que-mon-agent-sait-piloter.html</guid>
-      <category>Mes projets</category>
-      <description><![CDATA[Bannières animées, héros de page, produits, paysages et mini-jeux en 3D : Agent3D est le studio 3D que votre agent IA sait piloter, sans serveur ni compte.]]></description>
-      <pubDate>Mon, 23 Nov 2026 07:58:14 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/agent3d-header-191c38/large.webp" length="75104" type="image/webp"/>
     </item>
   </channel>
 </rss>
