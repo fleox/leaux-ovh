@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:32:43 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 13:51:29 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Bilan 2026 : l&apos;année du vibe-everything, et ça va dans le mur</title>
+      <link>https://leaux.ovh/transition-ia/bilan-2026-l-annee-du-vibe-everything-et-ca-va-dans-le-mur.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/transition-ia/bilan-2026-l-annee-du-vibe-everything-et-ca-va-dans-le-mur.html</guid>
+      <category>Transition IA</category>
+      <description><![CDATA[L'IA ne rend pas les gens compétents, elle amplifie ce qui existe déjà. Mon bilan d'une année de vibe-everything, et la formule qui le résume.]]></description>
+      <pubDate>Sat, 26 Dec 2026 13:48:31 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/bilan-2026-illustration-ad1c31/large.webp" length="202816" type="image/webp"/>
+    </item>
     <item>
       <title>2026, l&apos;année où l&apos;IA est passée à l&apos;action</title>
       <link>https://leaux.ovh/news-tech-ia/revue-ia-2026-l-annee-ou-l-ia-est-passee-a-l-action.html</link>
       <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-2026-l-annee-ou-l-ia-est-passee-a-l-action.html</guid>
       <category>News tech IA</category>
       <description><![CDATA[Agents qui codent et attaquent seuls, levées records puis décrochage, AI Act en application : ce qui a marqué l'IA en 2026, et ce qui arrive en 2027.]]></description>
-      <pubDate>Sat, 26 Dec 2026 10:31:36 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 10:32:40 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/revue-2026-illustration-a11e50/large.webp" length="79166" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[Claude permet d'installer ses créations comme des applications, et la presse titre « sans coder ». Sauf que ce n'est ni nouveau, ni vraiment sans compétences.]]></description>
       <pubDate>Wed, 25 Nov 2026 16:26:17 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/sans-coder-magicien-apps-2c7e03/large.webp" length="120978" type="image/webp"/>
-    </item>
-    <item>
-      <title>Le code de l&apos;IA ne naît pas mauvais : il s&apos;use à chaque prompt</title>
-      <link>https://leaux.ovh/transition-ia/le-code-de-l-ia-ne-nait-pas-mauvais-il-s-use-a-chaque-prompt.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/transition-ia/le-code-de-l-ia-ne-nait-pas-mauvais-il-s-use-a-chaque-prompt.html</guid>
-      <category>Transition IA</category>
-      <description><![CDATA[Les modèles écrivent un code de plus en plus propre, mais il se dégrade à chaque évolution. Le vrai sujet : qui tient l'architecture ?]]></description>
-      <pubDate>Tue, 24 Nov 2026 21:18:49 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/code-ia-erosion-couts-c0751f/large.webp" length="58154" type="image/webp"/>
     </item>
   </channel>
 </rss>
