@@ -6,8 +6,17 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:30:22 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:32:43 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026, l&apos;année où l&apos;IA est passée à l&apos;action</title>
+      <link>https://leaux.ovh/news-tech-ia/revue-ia-2026-l-annee-ou-l-ia-est-passee-a-l-action.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-2026-l-annee-ou-l-ia-est-passee-a-l-action.html</guid>
+      <category>News tech IA</category>
+      <description><![CDATA[Agents qui codent et attaquent seuls, levées records puis décrochage, AI Act en application : ce qui a marqué l'IA en 2026, et ce qui arrive en 2027.]]></description>
+      <pubDate>Sat, 26 Dec 2026 10:31:36 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2026/12/revue-2026-illustration-a11e50/large.webp" length="79166" type="image/webp"/>
+    </item>
     <item>
       <title>Nello, ma première app de jeu : retour d&apos;expérience</title>
       <link>https://leaux.ovh/mes-projets/nello-ma-premiere-app-de-jeu-retour-d-experience.html</link>
@@ -178,15 +187,6 @@
       <description><![CDATA[Les modèles écrivent un code de plus en plus propre, mais il se dégrade à chaque évolution. Le vrai sujet : qui tient l'architecture ?]]></description>
       <pubDate>Tue, 24 Nov 2026 21:18:49 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/code-ia-erosion-couts-c0751f/large.webp" length="58154" type="image/webp"/>
-    </item>
-    <item>
-      <title>AgentPhoto, le studio photo que mon agent sait piloter</title>
-      <link>https://leaux.ovh/mes-projets/agentphoto-le-studio-photo-que-mon-agent-sait-piloter.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/mes-projets/agentphoto-le-studio-photo-que-mon-agent-sait-piloter.html</guid>
-      <category>Mes projets</category>
-      <description><![CDATA[Retouche, détourage, looks et visuels pour les réseaux sociaux : AgentPhoto est le studio photo que votre agent IA sait piloter, avec une IA 100 % locale.]]></description>
-      <pubDate>Tue, 24 Nov 2026 10:34:04 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/agentphoto-header-6b04fa/large.webp" length="99666" type="image/webp"/>
     </item>
   </channel>
 </rss>
