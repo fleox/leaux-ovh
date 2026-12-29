@@ -1,0 +1,210 @@
+<!doctype html><html lang="fr"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#10163f"/><title>Mistral AI piratée : ce que l&#x27;on sait de l&#x27;intrusion dans les sandboxes Vibe — Frédéric Leaux</title><meta name="description" content="Intrusion chez Mistral AI : sandboxes Vibe touchées début novembre, données exposées, risques liés aux jetons GitHub et mesures à prendre."/><link rel="canonical" href="https://leaux.ovh/news-tech-ia/mistral-ai-piratee-ce-que-l-on-sait-de-l-intrusion-dans-les-sandboxes-vibe.html"/><meta property="og:title" content="Mistral AI piratée : ce que l&#x27;on sait de l&#x27;intrusion dans les sandboxes Vibe — Frédéric Leaux"/><meta property="og:description" content="Intrusion chez Mistral AI : sandboxes Vibe touchées début novembre, données exposées, risques liés aux jetons GitHub et mesures à prendre."/><meta property="og:image" content="https://leaux.ovh/media/2026/12/mistral-vibe-illustration-a0c5c3/large.webp"/><meta property="og:url" content="https://leaux.ovh/news-tech-ia/mistral-ai-piratee-ce-que-l-on-sait-de-l-intrusion-dans-les-sandboxes-vibe.html"/><link rel="stylesheet" href="/theme-assets/leaux-altitude.css"/><link rel="expect" href="#lx-end" blocking="render"/><script>window.lxVtPair=function(p){var q=[[".lx-feature__title a",function(a){var b=a.closest(".lx-band");return[b&&b.querySelector(".lx-band__art"),a.closest("h2")]}],[".lx-way__art,.lx-card__art",function(a){return[a,a.parentNode.querySelector("h3")]}],[".lx-projects__list a",function(a){return[a.querySelector(".lx-projects__logo"),a.querySelector(".lx-projects__name")]}]];for(var k=0;k<q.length;k++){var l=document.querySelectorAll(q[k][0]);for(var i=0;i<l.length;i++)if(l[i].pathname===p)return q[k][1](l[i])}return null};window.lxVtName=function(r){if(!r)return function(){};if(r[0])r[0].style.viewTransitionName="lx-art";if(r[1])r[1].style.viewTransitionName="lx-title";return function(){if(r[0])r[0].style.viewTransitionName="";if(r[1])r[1].style.viewTransitionName=""}};addEventListener("pagereveal",function(e){var n=window.navigation,f=n&&n.activation&&n.activation.from;if(!e.viewTransition||!f||!f.url)return;var c=lxVtName(lxVtPair(new URL(f.url).pathname));e.viewTransition.finished.finally(c)});if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("lx-obs-anim");setTimeout(function(){if(!window.lxObsReady)document.documentElement.classList.remove("lx-obs-anim")},3000)}</script><script src="/theme-assets/leaux-altitude-menu.js" defer=""></script><link rel="icon" type="image/png" href="/favicon/favicon-96x96.png?v=1793731365979" sizes="96x96" />
+<link rel="shortcut icon" href="/favicon/favicon.ico?v=1793731365979" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=1793731365979" />
+<link rel="manifest" href="/favicon/site.webmanifest?v=1793731365979" />
+<meta name="theme-color" content="#10163f" />
+<meta name="generator" content="AgentCMS" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mistral AI piratée : ce que l'on sait de l'intrusion dans les sandboxes Vibe" />
+<meta name="twitter:description" content="Intrusion chez Mistral AI : sandboxes Vibe touchées début novembre, données exposées, risques liés aux jetons GitHub et mesures à prendre." />
+<meta name="twitter:image" content="https://leaux.ovh/media/2026/12/mistral-vibe-illustration-a0c5c3/large.webp" />
+<link rel="alternate" type="application/rss+xml" title="Frédéric Leaux" href="https://leaux.ovh/rss.xml" /></head><body class="lx"><header class="lx-header"><a class="lx-brand" href="/"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 21 12 4l6 9 4-6 11 14z"></path></svg><span>Frédéric Leaux</span></a><nav id="lx-nav" class="lx-nav" aria-label="Principal" data-cms-menu="header" data-nosnippet=""><ul><li><a href="/transition-ia/">Transition IA</a></li><li><a href="/mes-projets/">Mes projets</a></li><li><a href="/passions/">Passions</a></li><li><a href="/news-tech-ia/">News tech IA</a></li><li><a href="/edito/">Édito</a></li><li><a href="/observatoire-ia.html">Observatoire IA</a></li><li><a href="/qui-suis-je.html">Qui suis-je</a></li></ul></nav><div class="lx-header__tools"><div data-cms-langswitch="header"></div><button class="lx-iconbtn" type="button" data-cms-search="true" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg></button><button class="lx-iconbtn lx-burger" type="button" aria-expanded="false" aria-controls="lx-nav" aria-label="Menu" data-lx-burger="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></div></header><main><article data-rubric="news-tech-ia" class="lx-article"><header class="lx-band lx-band--article lx-band--photo" data-shade=""><div class="lx-band__art lx-band__photo" aria-hidden="true"><img src="/media/2026/12/mistral-vibe-illustration-a0c5c3/large.webp" alt=""/></div><div class="lx-band__inner"><a class="lx-band__rubric" href="/news-tech-ia/">News tech IA</a><h1>Mistral AI piratée : ce que l&#x27;on sait de l&#x27;intrusion dans les sandboxes Vibe</h1><p class="lx-band__lead">Code, fichiers, jetons GitHub : ce qui a pu être exposé, ce qui reste inconnu, ce qui circule réellement, et ce que cela change pour les agents IA en entreprise.</p><p class="lx-band__count"><span><a href="/author/frederic-leaux.html">Frédéric Leaux</a></span><time dateTime="2026-12-29T15:41:21.183Z">29 décembre 2026</time><span>10 min de lecture</span></p></div><svg class="lx-band__edge" viewBox="0 0 1600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90L0 8.9L22.9 10.6L45.7 15L68.6 20.5L91.4 26.1L114.3 32.2L137.1 40.5L160 49.2L182.9 56.8L205.7 61.1L228.6 61.7L251.4 60.9L274.3 60.8L297.1 64.2L320 71L342.9 78.5L365.7 83.8L388.6 83.9L411.4 80.9L434.3 77L457.1 73.9L480 72.8L502.9 70.2L525.7 66.7L548.6 63.8L571.4 62.9L594.3 63.9L617.1 65.7L640 67.3L662.9 67.8L685.7 67.9L708.6 68.2L731.4 68.2L754.3 67.7L777.1 68.5L800 71.3L822.9 74.1L845.7 74.9L868.6 72.2L891.4 66.9L914.3 61.5L937.1 58.5L960 59.4L982.9 62.1L1005.7 64L1028.6 63.4L1051.4 58.8L1074.3 50.5L1097.1 40.9L1120 32.7L1142.9 27.4L1165.7 22.9L1188.6 18.8L1211.4 15.4L1234.3 13.1L1257.1 15.3L1280 20.5L1302.9 25.3L1325.7 26.4L1348.6 21.1L1371.4 12.9L1394.3 6.2L1417.1 5.2L1440 8.9L1462.9 14.4L1485.7 19.4L1508.6 22L1531.4 25.1L1554.3 29.9L1577.1 34.3L1600 36.2L1600 90Z"></path></svg></header><div class="lx-body lx-body--toc"><nav class="lx-toc" aria-labelledby="lx-toc-title" data-lx-toc="true"><details class="lx-toc__box" open=""><summary class="lx-toc__bar"><span class="lx-toc__title" id="lx-toc-title">Sommaire</span><span class="lx-toc__now" data-lx-toc-now="true">10 parties</span><svg class="lx-toc__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"></path></svg><span class="lx-toc__progress" aria-hidden="true"></span></summary><ol class="lx-toc__list"><li><a href="#ce-qui-s-est-passe"><span class="lx-toc__num" aria-hidden="true">01</span><span>Ce qui s&#x27;est passé</span></a></li><li><a href="#ce-qui-a-pu-etre-expose"><span class="lx-toc__num" aria-hidden="true">02</span><span>Ce qui a pu être exposé</span></a></li><li><a href="#pourquoi-c-est-preoccupant"><span class="lx-toc__num" aria-hidden="true">03</span><span>Pourquoi c&#x27;est préoccupant</span></a></li><li><a href="#ce-qui-reste-inconnu"><span class="lx-toc__num" aria-hidden="true">04</span><span>Ce qui reste inconnu</span></a></li><li><a href="#ce-qui-circule-reellement"><span class="lx-toc__num" aria-hidden="true">05</span><span>Ce qui circule réellement</span></a></li><li><a href="#le-precedent-de-mai-mini-shai-hulud"><span class="lx-toc__num" aria-hidden="true">06</span><span>Le précédent de mai : Mini Shai-Hulud</span></a></li><li><a href="#pas-un-cas-isole"><span class="lx-toc__num" aria-hidden="true">07</span><span>Pas un cas isolé</span></a></li><li><a href="#si-vous-avez-utilise-vibe"><span class="lx-toc__num" aria-hidden="true">08</span><span>Si vous avez utilisé Vibe</span></a></li><li><a href="#mes-recommandations-pour-tous-les-agents-ia"><span class="lx-toc__num" aria-hidden="true">09</span><span>Mes recommandations pour tous les agents IA</span></a></li><li><a href="#mon-analyse"><span class="lx-toc__num" aria-hidden="true">10</span><span>Mon analyse</span></a></li><li class="is-sub"><a href="#pour-en-savoir-plus"><span>Pour en savoir plus</span></a></li></ol></details></nav><div class="lx-prose" data-lx-prose="true"><aside class="lx-brief" aria-label="En bref"><p class="lx-brief__tag">En bref</p><ul><li>Un tiers non identifié a accédé à <strong>des sandboxes Vibe de Mistral AI créées les 3 et 4 novembre 2026</strong>, les environnements où ses agents IA travaillent sur le code des clients.</li><li>Les clients concernés ont été prévenus le <strong>24 décembre</strong>, soit environ 50 jours plus tard. Mistral dit avoir contenu l'accès « en quelques heures », sans donner la date de détection.</li><li>Ont pu être exposés : <strong>code source GitHub, fichiers, historique des sessions et secrets</strong> (clés API, jetons). Mistral ne sait pas ce qui a été copié.</li><li>À ce jour, <strong>aucune revendication, aucune fuite publiée, aucun abus constaté</strong>. Le parquet de Paris a ouvert une enquête, selon Libération.</li><li>Le vrai sujet : un agent IA qui peut pousser du code en votre nom est <strong>une identité technique</strong>, à sécuriser comme telle.</li></ul></aside>
+
+<p>Mistral AI a confirmé une intrusion dans Vibe, l'offre qui permet de confier des tâches de développement à ses agents IA. L'information a été révélée le 27 décembre 2026 par <a href="https://www.cyberattaque.org/cyberattaque-mistral-ai-confirme-une-intrusion-dans-vibe/">Cyberattaque.org</a>, à partir d'un e-mail envoyé par Mistral à certains clients le 24 décembre, puis confirmée par Mistral à l'<a href="https://www.lalibre.be/dernieres-depeches/2026/12/27/incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-RZYPTXRLSBCMHHQGRK4VVK7GBQ/">AFP</a>.</p>
+<p>Ce n'est pas une simple rumeur, mais ce n'est pas non plus, à ce stade, une fuite massive. Voici ce qui est établi, ce qui ne l'est pas, ce qui circule réellement, et ce que cela change pour toutes les entreprises qui branchent des agents IA sur leurs dépôts de code.</p>
+<h2 id="ce-qui-s-est-passe">Ce qui s'est passé</h2>
+<p>Pour travailler, les agents de Vibe Code (et, selon Cyberattaque.org, de Vibe Work) utilisent des environnements temporaires hébergés dans le cloud de Mistral, appelés <em>sandboxes</em>. C'est dans certains de ces environnements qu'un tiers s'est introduit.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Ce que l'on sait</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Environnements touchés</td>
+<td>Un « nombre limité » de sandboxes Vibe créées les 3 et 4 novembre 2026 et actives pendant l'attaque</td>
+</tr>
+<tr>
+<td>Durée de l'accès</td>
+<td>« Contenu en quelques heures », selon Mistral</td>
+</tr>
+<tr>
+<td>Mesures prises</td>
+<td>Identifiants système volés révoqués, sandboxes concernées décommissionnées, infrastructure renforcée</td>
+</tr>
+<tr>
+<td>Notification aux clients</td>
+<td>24 décembre 2026, par e-mail</td>
+</tr>
+<tr>
+<td>Révélation publique</td>
+<td>27 décembre 2026 (Cyberattaque.org, puis AFP)</td>
+</tr>
+<tr>
+<td>Données partagées après le 4 novembre</td>
+<td>Non concernées, selon Mistral</td>
+</tr>
+<tr>
+<td>Enquête judiciaire</td>
+<td>Ouverte par la section cybercriminalité du parquet de Paris, selon <a href="https://next.ink/brief-article/mistral-ai-a-ete-brievement-pirate-des-sandboxes-vibe-touchees/">Libération, repris par Next</a></td>
+</tr>
+</tbody></table>
+<p>Mistral a présenté ses regrets pour l'incident et « l'inquiétude qu'il peut susciter » (AFP). En revanche, l'entreprise n'a publié aucun communiqué sur son site : au 29 décembre, sa <a href="https://docs.mistral.ai/resources/security-advisories">page des avis de sécurité</a> ne mentionne pas l'incident. Tout ce que l'on sait vient de l'e-mail aux clients, cité par la presse, et des déclarations à l'AFP.</p>
+<h2 id="ce-qui-a-pu-etre-expose">Ce qui a pu être exposé</h2>
+<p>D'après l'e-mail cité par <a href="https://www.actuia.com/actualite/mistral-ai-previent-des-utilisateurs-de-vibe-dune-intrusion-survenue-debut-novembre/">ActuIA</a> et <a href="https://www.techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes">TechRadar</a>, les sandboxes concernées pouvaient contenir :</p>
+<ul>
+<li>le code source des projets GitHub sur lesquels travaillait l'agent ;</li>
+<li>les fichiers envoyés à Vibe ;</li>
+<li>le contenu et l'historique des sessions ;</li>
+<li>des informations personnelles ou professionnelles ;</li>
+<li>des identifiants, clés API, jetons d'authentification et autres secrets.</li>
+</ul>
+<p>Mistral le reconnaît lui-même : « Nous ne pouvons confirmer précisément quelles données étaient présentes dans chaque sandbox », ni ce qui a été effectivement copié. L'entreprise demande donc aux clients concernés de révoquer et de remplacer tous les secrets qui ont pu se trouver dans ces environnements.</p>
+<h2 id="pourquoi-c-est-preoccupant">Pourquoi c'est préoccupant</h2>
+<p>À mon sens, le sujet le plus important n'est pas la fuite éventuelle des conversations. C'est l'accès aux environnements d'exécution des agents IA.</p>
+<p>D'après la <a href="https://docs.mistral.ai/vibe/code/web/sandbox-environment">documentation officielle de Mistral</a>, chaque sandbox Vibe Code contient :</p>
+<ul>
+<li>une copie du dépôt GitHub sélectionné ;</li>
+<li>un jeton GitHub (le jeton utilisateur de l'application Mistral) utilisé pour les opérations Git ;</li>
+<li>un shell, des environnements d'exécution et leurs gestionnaires de paquets ;</li>
+<li>un accès Internet sortant ;</li>
+<li>les fichiers temporaires manipulés par l'agent.</li>
+</ul>
+<p>Ce jeton permet de <a href="https://docs.mistral.ai/vibe/code/web/github-repositories-permissions">lire et écrire dans le dépôt en votre nom</a> : cloner, créer des branches, committer, pousser du code et ouvrir des pull requests. Ses droits sont limités à ce que vous et l'application êtes autorisés à faire, et il ne contourne pas les protections de branches. Mais sa durée de vie n'est pas documentée par Mistral.</p>
+<aside class="lx-case"><p class="lx-case__tag">Le scénario de risque</p><p class="lx-case__title">De la sandbox à votre système d'information</p><p>Un agent IA reçoit des droits sur vos dépôts. Si son environnement est compromis, l'intrus hérite du code, des fichiers, des jetons et des secrets qui s'y trouvent, et potentiellement d'un accès à vos dépôts, API et services tiers, selon les droits de ces secrets.</p><p>Attention : c'est un scénario de risque, pas la preuve que des jetons GitHub ou des clés API ont été récupérés ou utilisés.</p></aside>
+
+<p>C'est là que se trouve le véritable problème : un agent IA devient progressivement une identité technique disposant de droits sur le système d'information. Si cette identité est compromise, les conséquences peuvent dépasser largement le fournisseur d'IA lui-même.</p>
+<p>Un détail complique les vérifications. Le journal d'audit de GitHub ne conserve les événements Git (clones, pushs) que <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-mistral-vibe-sandbox-intrusion-20261229-cs/">7 jours pour les entreprises</a>, et certaines offres ne les enregistrent pas du tout. Les traces des 3 et 4 novembre avaient donc probablement disparu bien avant la notification du 24 décembre. Et la lecture d'un code déjà copié dans une sandbox ne laisse, par nature, aucune trace côté GitHub.</p>
+<h2 id="ce-qui-reste-inconnu">Ce qui reste inconnu</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>État des informations</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Comment l'attaquant est-il entré ?</td>
+<td>Inconnu</td>
+</tr>
+<tr>
+<td>Qui est derrière l'attaque ?</td>
+<td>Inconnu, aucun groupe désigné</td>
+</tr>
+<tr>
+<td>Quand Mistral a-t-il détecté l'intrusion ?</td>
+<td>Non communiqué</td>
+</tr>
+<tr>
+<td>Combien de clients sont concernés ?</td>
+<td>Non communiqué</td>
+</tr>
+<tr>
+<td>Des données ont-elles été exfiltrées ?</td>
+<td>Non confirmé</td>
+</tr>
+<tr>
+<td>Des jetons GitHub ont-ils été récupérés ou utilisés ?</td>
+<td>Non confirmé</td>
+</tr>
+<tr>
+<td>Quels « identifiants système » ont été volés ?</td>
+<td>Non précisé</td>
+</tr>
+<tr>
+<td>La CNIL ou l'ANSSI ont-elles été notifiées ?</td>
+<td>Aucune information publique</td>
+</tr>
+</tbody></table>
+<p>Environ 50 jours séparent la création des sandboxes concernées et la notification. Cela ne veut pas dire que Mistral a attendu 50 jours pour réagir : l'entreprise affirme avoir contenu l'intrusion rapidement. Mais sans date de détection, personne ne peut vérifier de l'extérieur si le délai de 72 heures prévu par le RGPD pour prévenir l'autorité a été respecté, comme le relève <a href="https://theinference.org/article/mistral-told-users-of-a-november-sandbox-break-in-50-days-later">The Inference</a>.</p>
+<h2 id="ce-qui-circule-reellement">Ce qui circule réellement</h2>
+<p>Au 29 décembre, rien de public ne montre que des données Vibe circulent :</p>
+<ul>
+<li><strong>aucune revendication</strong> : aucun groupe n'a revendiqué l'attaque, et Mistral n'en a désigné aucun ;</li>
+<li><strong>aucune mise en vente</strong> repérée sur les forums ou les sites de fuite suivis par la presse spécialisée ;</li>
+<li><strong>aucun abus constaté</strong> : pas de jeton volé réutilisé, pas de commit malveillant signalé dans un dépôt client ;</li>
+<li><strong>aucun indicateur de compromission</strong> publié (adresses IP, domaines, empreintes).</li>
+</ul>
+<p>L'absence de preuve n'est pas une preuve d'absence, puisque Mistral ne sait pas ce qui a été copié. Mais à ce stade, les gros titres sur une « fuite » vont plus loin que les faits.</p>
+<p>Attention aussi aux confusions avec deux affaires plus anciennes :</p>
+<ul>
+<li><strong>Mai 2026</strong> : le groupe TeamPCP a proposé environ 450 dépôts internes de Mistral (5 Go) pour 25 000 dollars au maximum, selon <a href="https://www.techradar.com/pro/security/hackers-threaten-to-leak-mistral-files-online-ai-giant-confirms-breach-but-not-what-data-is-involved">TechRadar</a>. Le contenu n'a jamais été vérifié de façon indépendante.</li>
+<li><strong>Septembre 2026</strong> : un vendeur nommé « mrwho » a mis en vente du « code source de mistral.ai ». Mistral a répondu n'avoir « trouvé aucune preuve » de cette affirmation, et plusieurs noms de dépôts recoupent ceux de mai, ce qui évoque une revente (<a href="https://www.techradar.com/pro/security/mistral-denies-a-fresh-security-breach-but-the-code-on-sale-looks-a-lot-like-mays-leak">TechRadar</a>).</li>
+</ul>
+<h2 id="le-precedent-de-mai-mini-shai-hulud">Le précédent de mai : Mini Shai-Hulud</h2>
+<p>Ce n'est pas le premier incident de sécurité de l'année chez Mistral. En mai 2026, l'entreprise a été prise dans la campagne <strong>Mini Shai-Hulud</strong>, un ver qui se propage dans les paquets npm et PyPI en volant les jetons des développeurs, attribué au groupe TeamPCP.</p>
+<p>Les 11 et 12 mai, des versions piégées des SDK de Mistral ont été publiées (<a href="https://opensourcemalware.com/blog/teampcp-mini-shai-hulud-tanstack-opensearch-and-mistral">OpenSourceMalware</a>) :</p>
+<table>
+<thead>
+<tr>
+<th>Paquet</th>
+<th>Versions piégées</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>@mistralai/mistralai (npm)</td>
+<td>2.2.2 à 2.2.4</td>
+</tr>
+<tr>
+<td>@mistralai/mistralai-azure (npm)</td>
+<td>1.7.1 à 1.7.3</td>
+</tr>
+<tr>
+<td>@mistralai/mistralai-gcp (npm)</td>
+<td>1.7.1 à 1.7.3</td>
+</tr>
+<tr>
+<td>mistralai (PyPI)</td>
+<td>2.4.6</td>
+</tr>
+</tbody></table>
+<p>Le code malveillant volait les jetons CI/CD, cloud, Kubernetes, Vault et des registres de paquets, selon Microsoft cité par <a href="https://www.thestack.technology/mini-shai-hulud-mistral-ai-tanstack/">The Stack</a>. Mistral avait confirmé la compromission d'un système de gestion de code et précisé que ni ses services hébergés, ni les données des utilisateurs, ni ses environnements de recherche n'avaient été touchés. Mistral a publié un avis de sécurité (MAI-2026-002).</p>
+<p>Il faut bien distinguer les deux incidents : aucun lien technique n'a été établi entre mai et novembre.</p>
+<h2 id="pas-un-cas-isole">Pas un cas isolé</h2>
+<p>L'affaire Mistral s'inscrit dans une année où les outils de développement et les agents IA sont devenus une cible de choix :</p>
+<ul>
+<li><strong>OpenAI, mai 2026</strong> : deux postes d'employés compromis par le même ver ; des certificats de signature de code ont dû être renouvelés. OpenAI dit n'avoir vu aucun impact sur les données clients (<a href="https://www.theregister.com/security/2026/05/15/openai-caught-in-tanstack-npm-supply-chain-chaos-after-employee-devices-compromised/5241019">The Register</a>).</li>
+<li><strong>GitHub, mai 2026</strong> : environ 3 800 dépôts internes exfiltrés après l'installation d'une extension VS Code piégée par un employé (<a href="https://helpnetsecurity.com/2026/05/20/github-breached-teampcp">Help Net Security</a>).</li>
+<li><strong>OpenAI Codex, mars 2026</strong> : une faille, corrigée depuis, permettait de voler le jeton GitHub d'un utilisateur depuis l'environnement cloud de Codex, via un nom de branche piégé (<a href="https://beyondtrust.com/blog/entry/openai-codex-command-injection-vulnerability-github-token">BeyondTrust</a>).</li>
+<li><strong>« Black October », octobre 2026</strong> : neuf plateformes de développement et d'hébergement IA ont signalé des incidents liés à des vols d'identifiants en un seul mois, selon Wiz (<a href="https://futurumgroup.com/insights/black-october-llmjacking-wave-exposes-ai-infrastructures-credential-crisis/">Futurum</a>). Aucun lien avec Mistral n'a été établi.</li>
+</ul>
+<h2 id="si-vous-avez-utilise-vibe">Si vous avez utilisé Vibe</h2>
+<p>Si quelqu'un dans votre entreprise a utilisé Vibe Code ou Vibe Work début novembre :</p>
+<ol>
+<li>Vérifiez si vous avez reçu la notification de Mistral du 24 décembre.</li>
+<li>Identifiez les dépôts et les documents utilisés dans les sessions concernées.</li>
+<li>Révoquez et renouvelez, auprès du service qui les a émis, tous les secrets qui ont pu être présents dans ces environnements.</li>
+<li>Contrôlez, et au besoin révoquez, l'autorisation de l'application GitHub de Mistral.</li>
+<li>Passez en revue l'activité des dépôts depuis le 3 novembre : force-push, commits inconnus, pull requests ouvertes par Vibe, modifications de <code>.github/workflows/</code>, nouvelles clés de déploiement et nouveaux webhooks.</li>
+</ol>
+<h2 id="mes-recommandations-pour-tous-les-agents-ia">Mes recommandations pour tous les agents IA</h2>
+<p>On est en train de passer d'outils qui produisent du texte ou du code à des agents qui disposent de véritables capacités opérationnelles : accès aux dépôts Git, aux documents internes, aux API et aux services cloud, exécution de commandes, possibilité de modifier des ressources et de déclencher des actions. Cela change radicalement le modèle de sécurité.</p>
+<p>Ces mesures valent pour tous les agents de développement dans le cloud, pas uniquement pour Mistral :</p>
+<ol>
+<li><strong>Des identités dédiées aux agents</strong> : ne jamais utiliser les comptes personnels des développeurs avec des droits étendus.</li>
+<li><strong>Des jetons à privilèges minimaux</strong> : accès uniquement aux dépôts et ressources nécessaires à la tâche.</li>
+<li><strong>Des secrets éphémères</strong> : privilégier les jetons à durée de vie courte plutôt que des clés permanentes.</li>
+<li><strong>Aucun secret de production dans les sandboxes</strong> : utiliser des identifiants de test.</li>
+<li><strong>L'isolation réseau</strong> : limiter les flux sortants des environnements d'exécution.</li>
+<li><strong>La traçabilité</strong> : journaliser les actions des agents, les accès aux dépôts et les opérations sur l'infrastructure, et conserver ces journaux plus de 7 jours.</li>
+<li><strong>La validation humaine</strong> : garder des contrôles avant les opérations sensibles, notamment les déploiements et les modifications d'infrastructure.</li>
+</ol>
+<h2 id="mon-analyse">Mon analyse</h2>
+<p>Je retiens trois enseignements.</p>
+<p><strong>1. La sécurité d'un agent IA est aussi importante que celle de l'infrastructure à laquelle il accède.</strong> On ne peut plus considérer un assistant IA comme un simple outil externe.</p>
+<p><strong>2. Le principe du moindre privilège devient indispensable.</strong> Un agent ne devrait jamais disposer de plus de droits que ceux strictement nécessaires à sa mission.</p>
+<p><strong>3. La multiplication des agents IA multiplie les surfaces d'attaque.</strong> Chaque intégration GitHub, chaque jeton, chaque connecteur MCP et chaque environnement d'exécution est un élément de plus à sécuriser.</p>
+<figure class="lx-pullquote"><blockquote><p>Qui est responsable de la sécurité d'un agent IA qui dispose de droits sur le système d'information : l'éditeur de l'agent, l'entreprise qui l'utilise, ou les deux ?</p></blockquote></figure>
+
+<p>À mon sens, la réponse est nécessairement : les deux, avec des responsabilités clairement définies.</p>
+<h3 id="pour-en-savoir-plus">Pour en savoir plus</h3>
+<ul>
+<li><a href="https://www.cyberattaque.org/cyberattaque-mistral-ai-confirme-une-intrusion-dans-vibe/">Cyberattaque : Mistral AI confirme une intrusion dans Vibe</a>, Cyberattaque.org, 27 décembre 2026</li>
+<li><a href="https://www.lalibre.be/dernieres-depeches/2026/12/27/incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-RZYPTXRLSBCMHHQGRK4VVK7GBQ/">« Incident de sécurité » en novembre chez Mistral, qui a depuis renforcé sa plateforme</a>, AFP via La Libre, 27 décembre 2026</li>
+<li><a href="https://www.actuia.com/actualite/mistral-ai-previent-des-utilisateurs-de-vibe-dune-intrusion-survenue-debut-novembre/">Mistral AI prévient des utilisateurs de Vibe d'une intrusion survenue début novembre</a>, ActuIA, 27 décembre 2026</li>
+<li><a href="https://www.techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes">Mistral reveals security incident hit AI "vibe" sandboxes</a>, TechRadar, 28 décembre 2026</li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-mistral-vibe-sandbox-intrusion-20261229-cs/">Mistral Vibe Sandbox Intrusion: When the Coding Agent Holds Your Push Token</a>, Cloud Security Alliance, 29 décembre 2026</li>
+<li>Documentation Mistral : <a href="https://docs.mistral.ai/vibe/code/web/sandbox-environment">Sandbox environment</a> et <a href="https://docs.mistral.ai/vibe/code/web/github-repositories-permissions">GitHub repositories and permissions</a></li>
+</ul>
+</div></div><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mistral AI piratée : ce que l'on sait de l'intrusion dans les sandboxes Vibe","description":"Intrusion chez Mistral AI : sandboxes Vibe touchées début novembre, données exposées, risques liés aux jetons GitHub et mesures à prendre.","url":"https://leaux.ovh/news-tech-ia/mistral-ai-piratee-ce-que-l-on-sait-de-l-intrusion-dans-les-sandboxes-vibe.html","mainEntityOfPage":"https://leaux.ovh/news-tech-ia/mistral-ai-piratee-ce-que-l-on-sait-de-l-intrusion-dans-les-sandboxes-vibe.html","inLanguage":"fr","datePublished":"2026-12-29T15:41:21.183Z","dateModified":"2026-12-29T15:55:12.606Z","image":"https://leaux.ovh/media/2026/12/mistral-vibe-illustration-a0c5c3/large.webp","articleSection":"News tech IA","author":{"@type":"Person","name":"Frédéric Leaux","url":"https://leaux.ovh/qui-suis-je.html","jobTitle":"CTO de North Star Network","sameAs":["https://www.linkedin.com/in/fredericleaux/","https://github.com/fleox","https://medium.com/@fredericleaux"]},"publisher":{"@type":"Person","name":"Frédéric Leaux","url":"https://leaux.ovh/qui-suis-je.html","jobTitle":"CTO de North Star Network","sameAs":["https://www.linkedin.com/in/fredericleaux/","https://github.com/fleox","https://medium.com/@fredericleaux"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Frédéric Leaux","item":"https://leaux.ovh/"},{"@type":"ListItem","position":2,"name":"News tech IA","item":"https://leaux.ovh/news-tech-ia/"},{"@type":"ListItem","position":3,"name":"Mistral AI piratée : ce que l'on sait de l'intrusion dans les sandboxes Vibe","item":"https://leaux.ovh/news-tech-ia/mistral-ai-piratee-ce-que-l-on-sait-de-l-intrusion-dans-les-sandboxes-vibe.html"}]}</script><section class="lx-related" data-lx-related="true" data-current="42rfRFtZe7vFDYSOg3YA" data-term="WLx2Vm7N4Vlx7hNl9wdH" hidden=""><h2>Continuer la lecture</h2><div class="lx-related__list"></div></section><div class="lx-climb" data-lx-climb="true" hidden="" aria-hidden="true"><svg viewBox="0 0 1600 60" preserveAspectRatio="none"><path class="lx-climb__base" d="M0 55.2L17.8 55.2L35.6 55.1L53.3 55L71.1 54.8L88.9 54.7L106.7 54.4L124.4 54.2L142.2 54L160 53.7L177.8 53.5L195.6 53.6L213.3 53.9L231.1 54.2L248.9 54.4L266.7 54.4L284.4 54.4L302.2 54.4L320 54.5L337.8 54.7L355.6 54.7L373.3 54.7L391.1 54.6L408.9 54.6L426.7 54.5L444.4 54.2L462.2 53.5L480 52.6L497.8 51.8L515.6 51.1L533.3 50.5L551.1 49.9L568.9 49.1L586.7 48.3L604.4 47.3L622.2 46.3L640 45.3L657.8 44.4L675.6 43.7L693.3 43.2L711.1 42.6L728.9 42L746.7 41.2L764.4 40.4L782.2 39.9L800 39.6L817.8 39.2L835.6 38.7L853.3 37.7L871.1 36.3L888.9 34.7L906.7 33.3L924.4 32.3L942.2 31.3L960 29.9L977.8 28.4L995.6 26.8L1013.3 25.3L1031.1 24.1L1048.9 23.2L1066.7 22.4L1084.4 21.6L1102.2 20.6L1120 19.5L1137.8 18.4L1155.6 17.7L1173.3 17.4L1191.1 17.9L1208.9 19L1226.7 20.3L1244.4 21.5L1262.2 22.3L1280 22.2L1297.8 21.5L1315.6 20.6L1333.3 19.8L1351.1 19.2L1368.9 18.8L1386.7 18.4L1404.4 17.8L1422.2 16.9L1440 15.8L1457.8 14.8L1475.6 13.8L1493.3 12.8L1511.1 11.9L1528.9 11L1546.7 10.3L1564.4 9.6L1582.2 9L1600 8.4"></path><path class="lx-climb__done" d="M0 55.2L17.8 55.2L35.6 55.1L53.3 55L71.1 54.8L88.9 54.7L106.7 54.4L124.4 54.2L142.2 54L160 53.7L177.8 53.5L195.6 53.6L213.3 53.9L231.1 54.2L248.9 54.4L266.7 54.4L284.4 54.4L302.2 54.4L320 54.5L337.8 54.7L355.6 54.7L373.3 54.7L391.1 54.6L408.9 54.6L426.7 54.5L444.4 54.2L462.2 53.5L480 52.6L497.8 51.8L515.6 51.1L533.3 50.5L551.1 49.9L568.9 49.1L586.7 48.3L604.4 47.3L622.2 46.3L640 45.3L657.8 44.4L675.6 43.7L693.3 43.2L711.1 42.6L728.9 42L746.7 41.2L764.4 40.4L782.2 39.9L800 39.6L817.8 39.2L835.6 38.7L853.3 37.7L871.1 36.3L888.9 34.7L906.7 33.3L924.4 32.3L942.2 31.3L960 29.9L977.8 28.4L995.6 26.8L1013.3 25.3L1031.1 24.1L1048.9 23.2L1066.7 22.4L1084.4 21.6L1102.2 20.6L1120 19.5L1137.8 18.4L1155.6 17.7L1173.3 17.4L1191.1 17.9L1208.9 19L1226.7 20.3L1244.4 21.5L1262.2 22.3L1280 22.2L1297.8 21.5L1315.6 20.6L1333.3 19.8L1351.1 19.2L1368.9 18.8L1386.7 18.4L1404.4 17.8L1422.2 16.9L1440 15.8L1457.8 14.8L1475.6 13.8L1493.3 12.8L1511.1 11.9L1528.9 11L1546.7 10.3L1564.4 9.6L1582.2 9L1600 8.4"></path></svg><span class="lx-climb__dot"></span></div></article></main><span id="lx-end"></span><footer class="lx-footer" data-nosnippet=""><svg class="lx-footer__ridge" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120L0 40.6L22.9 43.6L45.7 50.3L68.6 57.5L91.4 61.9L114.3 60.6L137.1 54.7L160 48.3L182.9 45L205.7 45.8L228.6 45.6L251.4 45L274.3 44.8L297.1 46.5L320 51.9L342.9 58.3L365.7 62.6L388.6 62.3L411.4 58.8L434.3 54.3L457.1 50.5L480 48.7L502.9 44.8L525.7 39.4L548.6 34.9L571.4 33.7L594.3 39.3L617.1 48.7L640 57.2L662.9 59.7L685.7 56.7L708.6 51.6L731.4 46.3L754.3 42.6L777.1 37.6L800 30.1L822.9 22.5L845.7 17.6L868.6 14.8L891.4 11.7L914.3 8.9L937.1 7.2L960 8.7L982.9 15.1L1005.7 23.8L1028.6 31.5L1051.4 37.3L1074.3 45.6L1097.1 54.9L1120 63.5L1142.9 70.5L1165.7 77.4L1188.6 84L1211.4 89.6L1234.3 93.2L1257.1 92.9L1280 89.9L1302.9 86.5L1325.7 84.6L1348.6 79.4L1371.4 71.7L1394.3 64.6L1417.1 61.2L1440 61.2L1462.9 62.5L1485.7 63.6L1508.6 63L1531.4 63.2L1554.3 65.3L1577.1 67.6L1600 68.7L1600 120Z"></path></svg><div class="lx-footer__body"><p class="lx-footer__name"><span class="lx-footer__portrait"><img src="/media/2026/11/frederic-leaux-portrait-3d3547/square.webp" alt="" loading="lazy" width="320" height="320"/></span><span>Frédéric Leaux</span></p><nav aria-label="Pied de page" data-cms-menu="footer"><ul><li><a href="/qui-suis-je.html">Qui suis-je</a></li><li><a href="https://github.com/fleox">GitHub</a></li><li><a href="https://www.linkedin.com/in/fredericleaux/">LinkedIn</a></li><li><a href="https://medium.com/@fredericleaux">Medium</a></li></ul></nav><div data-cms-langswitch="footer"></div><p class="lx-footer__note"><a href="https://github.com/fleox/agentcms" rel="noopener">Publié avec AgentCMS</a></p></div></footer><script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-PJ68GND6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><script src="/search.js" defer></script></body></html>
