@@ -6,15 +6,24 @@
     <link>https://leaux.ovh/</link>
     <description>Blog de Frédéric Leaux, CTO et spécialiste de la transformation : l&apos;IA au travail, mes projets tech, une veille IA, l&apos;Observatoire de l&apos;IA et mes treks.</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 29 Dec 2026 15:55:36 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 21:18:12 GMT</lastBuildDate>
     <atom:link href="https://leaux.ovh/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Revue IA des fêtes : la sécurité au premier plan</title>
+      <link>https://leaux.ovh/news-tech-ia/revue-ia-semaine-53-2026.html</link>
+      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-semaine-53-2026.html</guid>
+      <category>News tech IA</category>
+      <description><![CDATA[Cyberattaques contre l'État, code de Gemini 4 volé, Claude Opus 5.6 et crise de confiance chez Anthropic : deux semaines sous le signe de la sécurité.]]></description>
+      <pubDate>Fri, 01 Jan 2027 21:09:21 GMT</pubDate>
+      <enclosure url="https://leaux.ovh/media/2027/01/hero-4d48a6/large.webp" length="113714" type="image/webp"/>
+    </item>
     <item>
       <title>Mistral AI piratée : ce que l&apos;on sait de l&apos;intrusion dans les sandboxes Vibe</title>
       <link>https://leaux.ovh/news-tech-ia/mistral-ai-piratee-ce-que-l-on-sait-de-l-intrusion-dans-les-sandboxes-vibe.html</link>
       <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/mistral-ai-piratee-ce-que-l-on-sait-de-l-intrusion-dans-les-sandboxes-vibe.html</guid>
       <category>News tech IA</category>
       <description><![CDATA[Code, fichiers, jetons GitHub : ce qui a pu être exposé, ce qui reste inconnu, ce qui circule réellement, et ce que cela change pour les agents IA en entreprise.]]></description>
-      <pubDate>Tue, 29 Dec 2026 15:55:12 GMT</pubDate>
+      <pubDate>Tue, 29 Dec 2026 15:55:32 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/12/mistral-vibe-illustration-a0c5c3/large.webp" length="70520" type="image/webp"/>
     </item>
     <item>
@@ -178,15 +187,6 @@
       <description><![CDATA[47 % des équipes font relire le code par l'agent qui l'a écrit, 14 % seulement ont des règles claires. Qui valide vraiment le code généré ?]]></description>
       <pubDate>Sat, 28 Nov 2026 12:48:44 GMT</pubDate>
       <enclosure url="https://leaux.ovh/media/2026/11/ia-relecture-code-9b3002/large.webp" length="89594" type="image/webp"/>
-    </item>
-    <item>
-      <title>Revue IA de la semaine : l&apos;IA face à ses coûts</title>
-      <link>https://leaux.ovh/news-tech-ia/revue-ia-semaine-48-2026.html</link>
-      <guid isPermaLink="true">https://leaux.ovh/news-tech-ia/revue-ia-semaine-48-2026.html</guid>
-      <category>News tech IA</category>
-      <description><![CDATA[Nvidia sauvé par Washington, Anthropic sous son prix d'introduction, serveurs jusqu'à 45 % plus chers : l'IA du 20 au 27 novembre.]]></description>
-      <pubDate>Fri, 27 Nov 2026 17:14:48 GMT</pubDate>
-      <enclosure url="https://leaux.ovh/media/2026/11/equilibre-precaire-ia-dd487b/large.webp" length="409804" type="image/webp"/>
     </item>
   </channel>
 </rss>
